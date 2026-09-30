@@ -181,18 +181,23 @@ and replay with `orb_replay.py`.
 
 Design rules for RSSI proximity clustering on identical hardware, each measured:
 
+- **Give every orb the same heading.** Turning one orb moves its reported links by
+  about 13 dB, and the pattern differs from orb to orb, so an uncontrolled heading is
+  larger than every other error source on a tight rig. Mark the antenna end on each
+  shell and lay every orb the same way up and the same way round.
 - **Report about 8 neighbours** when groups are near the radio's resolution limit;
   6 suffice when they are well separated.
 - **The threshold floor is inert below the adaptive cut** (~218 on the saturated
   scale). The only reachable failure is setting it too high; the band that binds and
-  resolves is 218–236.
+  resolves is 218–236 in one room and 226–246 in another, so sweep it per room.
 - **Smooth with an RSSI decay constant ≥ 3 s.** At-rest instability is exactly zero
   for every τ ≥ 3 s at every debounce setting.
 - **Saturating the similarity widens the correct-threshold band** rather than harming
   clustering, and destroys the gradient that metric ranging would need. For a swarm
   whose useful percept is *who is with whom*, that is the right trade.
 - **Three known-position anchors give station-level presence and bearing at range,
-  not position** (radius compressed ~4.4×). Plan on relational sensing.
+  not position** (radius compressed ~7× in the arena run; ~4.4× in an earlier lab run
+  whose anchors were unevenly mounted). Plan on relational sensing.
 - **Above ~10 orbs, use the adaptive send rate.** A fixed 50 Hz starves a 26-orb
   fleet (84 % miss); autorate holds per-orb miss at ~8 % from 4 to 26.
 - **A stationary fleet with no server sleeps after 30 s** and wakes on handling. The
@@ -206,7 +211,7 @@ Design rules for RSSI proximity clustering on identical hardware, each measured:
 
 - *nOdes*, NIME 2026 (the instrument).
 - *Wi-Fi RSSI Proximity Sensing for Human-Hybrid Swarms in Group Experiences*,
-  Frontiers in Robotics and AI, HSI Research Topic (in revision):
+  Frontiers in Robotics and AI, HSI Research Topic (submitted):
   the sensing characterisation this data belongs to.
 - The Obstruction Manual (`docs/obstruction-manual/`) follows Merendino, Masu & Lepri,
   *The Obstruction Manual*, NIME 2026: it is deliberately incomplete.
