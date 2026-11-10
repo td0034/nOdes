@@ -1,0 +1,6 @@
+# Python dependencies of the analysis and figure scripts in tools/.
+# Tested with Python 3.12.3 on Linux. No other third-party package is imported:
+# every clustering method in the comparison is implemented in the scripts themselves.
+numpy==2.4.4
+matplotlib==3.10.8
+pillow==12.1.1

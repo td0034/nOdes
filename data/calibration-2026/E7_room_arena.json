@@ -1,0 +1,83 @@
+{
+ "_comment": "E7 ground-truth geometry. Frame: metres, origin at room centre, x right, y front (matches speaker_layout.json). EDIT every xy to the tape-measured value \u2014 the analysis is only as honest as this file. anchor serial null = beacon not assigned yet (tools/beacon_id.py).",
+ "room": {
+  "width_m": 6.0,
+  "depth_m": 6.0,
+  "note": "ARENA 2026-09: EDIT every xy to the tape-measured value. Anchor triangle 3.25 m equilateral centred; anchors on identical stands at identical height (matched mounting)."
+ },
+ "environment": {
+  "note": "EDIT: arena occupancy, other 2.4GHz traffic, surfaces",
+  "date": null
+ },
+ "anchors": [
+  {
+   "serial": "006740",
+   "corner": "back",
+   "xy": [
+    0.0,
+    -1.876
+   ]
+  },
+  {
+   "serial": "006dc4",
+   "corner": "left",
+   "xy": [
+    -1.625,
+    0.938
+   ]
+  },
+  {
+   "serial": "0069a4",
+   "corner": "right",
+   "xy": [
+    1.625,
+    0.938
+   ]
+  }
+ ],
+ "grid": {
+  "spacing_note": "ARENA 2026-09-25 design (Tom, on the floor): FL/FR/FB 0.50 m IN FRONT of each speaker toward the centre (1.376 m from centre); BL/BR/BB 0.50 m BEHIND each speaker in line with the centre (2.376 m); CEN; MLR/MLB/MRB the midpoints of each speaker pair (0.938 m from centre, 1.625 m from each of its two anchors). Front/behind pairs share a bearing and straddle the anchor by 0.50 m each side, so they differ only in radius (1.376 vs 2.376) and in their distances to the two far anchors (2.83 vs 3.69 m). Earlier lab points (NL/NR/NB at 1.00 m, XLB/XRB/XLR) are in E7_room_lab_2026-09-08.json.",
+  "points": {
+   "FL": [
+    -1.192,
+    0.688
+   ],
+   "BL": [
+    -2.058,
+    1.188
+   ],
+   "FR": [
+    1.192,
+    0.688
+   ],
+   "BR": [
+    2.058,
+    1.188
+   ],
+   "FB": [
+    0.0,
+    -1.376
+   ],
+   "BB": [
+    0.0,
+    -2.376
+   ],
+   "CEN": [
+    0.0,
+    0.0
+   ],
+   "MLR": [
+    0.0,
+    0.938
+   ],
+   "MLB": [
+    -0.812,
+    -0.469
+   ],
+   "MRB": [
+    0.812,
+    -0.469
+   ]
+  }
+ }
+}

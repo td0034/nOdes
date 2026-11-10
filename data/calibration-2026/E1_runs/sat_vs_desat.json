@@ -1,0 +1,15 @@
+{
+ "adaptive_gap_floor180": {
+  "saturated": {
+   "instab": 0.026,
+   "median_clusters": 4
+  },
+  "desaturated": {
+   "instab": 0.049,
+   "median_clusters": 18
+  }
+ },
+ "verdict": "saturation ~2x more stable + far less fragmented; clamp protects within-group cohesion from the adaptive-gap cut",
+ "n_frames": 812,
+ "source": "topk_1782836712 (3.24 spiral), saturation simulated by recovering RSSI + re-clamping"
+}

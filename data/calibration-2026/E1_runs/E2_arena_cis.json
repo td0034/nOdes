@@ -1,0 +1,1073 @@
+{
+ "generated": "2026-09-25 15:59",
+ "method": "truth derived from the server's own partition at mid-band floors (see truth_floors); ARI per floor vs that truth; circular moving-block bootstrap CI (block = tau/dt frames) as tools/e2e3_cis.py",
+ "runs": {
+  "tight": {
+   "raw": "E2A_20260925-142641.jsonl.gz",
+   "rig": "uniform spiral TIGHT, 21 orbs, arena, fw 3.23, 70mm shells touching within groups 6/5/4/3/2 on a 0.60 m ring + singleton centre, edge gaps 46-56 cm, antennas all facing the back of the room",
+   "firmware": [
+    "3.23"
+   ],
+   "truth_floors": [
+    230,
+    242
+   ],
+   "truth_stability": 1.0,
+   "truth_sizes": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "truth_file": "E2_arena_ground_truth_tight.json",
+   "block_len_frames": 10,
+   "n_boot": 2000,
+   "perfect_band": [
+    226,
+    246
+   ],
+   "perfect_floors": [
+    226,
+    230,
+    234,
+    238,
+    242,
+    246
+   ],
+   "resolving_window": [
+    226,
+    246
+   ],
+   "adaptive_cut_unbound": {
+    "floors": [
+     150,
+     218
+    ],
+    "mean": 215.8,
+    "sd": 3.6,
+    "n_frames": 496
+   },
+   "strengths": {
+    "within_median": 252.0,
+    "between_median": 177.0,
+    "within_pairs": 35,
+    "between_pairs": 114,
+    "within_frac_saturated": 0.397
+   },
+   "sweep": [
+    {
+     "thr": 150,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 216,
+     "cut_eff_min": 210,
+     "cut_eff_max": 218,
+     "resolves": false
+    },
+    {
+     "thr": 154,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 215.8,
+     "cut_eff_min": 209,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 158,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 216.4,
+     "cut_eff_min": 211,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 162,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 216.8,
+     "cut_eff_min": 214,
+     "cut_eff_max": 218,
+     "resolves": false
+    },
+    {
+     "thr": 166,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 217.8,
+     "cut_eff_min": 214,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 170,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 216.1,
+     "cut_eff_min": 212,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 174,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 216.9,
+     "cut_eff_min": 210,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 178,
+     "n_frames": 30,
+     "ari_mean": 0.939,
+     "ari_ci95": [
+      0.922,
+      0.9503
+     ],
+     "nclusters_mean": 4.933,
+     "nclusters_ci95": [
+      4.8,
+      5.0
+     ],
+     "cut_eff_mean": 214.9,
+     "cut_eff_min": 205,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 182,
+     "n_frames": 30,
+     "ari_mean": 0.8822,
+     "ari_ci95": [
+      0.8308,
+      0.939
+     ],
+     "nclusters_mean": 4.6,
+     "nclusters_ci95": [
+      4.3,
+      4.9667
+     ],
+     "cut_eff_mean": 213.4,
+     "cut_eff_min": 202,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 186,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 218.1,
+     "cut_eff_min": 216,
+     "cut_eff_max": 220,
+     "resolves": false
+    },
+    {
+     "thr": 190,
+     "n_frames": 30,
+     "ari_mean": 0.9105,
+     "ari_ci95": [
+      0.8421,
+      0.9503
+     ],
+     "nclusters_mean": 4.767,
+     "nclusters_ci95": [
+      4.3667,
+      5.0
+     ],
+     "cut_eff_mean": 214.6,
+     "cut_eff_min": 204,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 194,
+     "n_frames": 30,
+     "ari_mean": 0.9047,
+     "ari_ci95": [
+      0.8589,
+      0.9446
+     ],
+     "nclusters_mean": 4.733,
+     "nclusters_ci95": [
+      4.4667,
+      4.9667
+     ],
+     "cut_eff_mean": 213.7,
+     "cut_eff_min": 200,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 198,
+     "n_frames": 30,
+     "ari_mean": 0.8991,
+     "ari_ci95": [
+      0.8421,
+      0.9503
+     ],
+     "nclusters_mean": 4.7,
+     "nclusters_ci95": [
+      4.3667,
+      5.0
+     ],
+     "cut_eff_mean": 213.7,
+     "cut_eff_min": 203,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 202,
+     "n_frames": 30,
+     "ari_mean": 0.9446,
+     "ari_ci95": [
+      0.9333,
+      0.9503
+     ],
+     "nclusters_mean": 4.967,
+     "nclusters_ci95": [
+      4.9,
+      5.0
+     ],
+     "cut_eff_mean": 216.4,
+     "cut_eff_min": 205,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 206,
+     "n_frames": 30,
+     "ari_mean": 0.8765,
+     "ari_ci95": [
+      0.7971,
+      0.939
+     ],
+     "nclusters_mean": 4.567,
+     "nclusters_ci95": [
+      4.1333,
+      4.9333
+     ],
+     "cut_eff_mean": 212.3,
+     "cut_eff_min": 206,
+     "cut_eff_max": 218,
+     "resolves": false
+    },
+    {
+     "thr": 210,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 214.6,
+     "cut_eff_min": 210,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 214,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 215.6,
+     "cut_eff_min": 214,
+     "cut_eff_max": 219,
+     "resolves": false
+    },
+    {
+     "thr": 218,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 218.5,
+     "cut_eff_min": 218,
+     "cut_eff_max": 221,
+     "resolves": false
+    },
+    {
+     "thr": 222,
+     "n_frames": 30,
+     "ari_mean": 0.9503,
+     "ari_ci95": [
+      0.9503,
+      0.9503
+     ],
+     "nclusters_mean": 5,
+     "nclusters_ci95": [
+      5.0,
+      5.0
+     ],
+     "cut_eff_mean": 222,
+     "cut_eff_min": 222,
+     "cut_eff_max": 222,
+     "resolves": false
+    },
+    {
+     "thr": 226,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 226,
+     "cut_eff_min": 226,
+     "cut_eff_max": 226,
+     "resolves": true
+    },
+    {
+     "thr": 230,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 230,
+     "cut_eff_min": 230,
+     "cut_eff_max": 230,
+     "resolves": true
+    },
+    {
+     "thr": 234,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 234,
+     "cut_eff_min": 234,
+     "cut_eff_max": 234,
+     "resolves": true
+    },
+    {
+     "thr": 238,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 238,
+     "cut_eff_min": 238,
+     "cut_eff_max": 238,
+     "resolves": true
+    },
+    {
+     "thr": 242,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 242,
+     "cut_eff_min": 242,
+     "cut_eff_max": 242,
+     "resolves": true
+    },
+    {
+     "thr": 246,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 246,
+     "cut_eff_min": 246,
+     "cut_eff_max": 246,
+     "resolves": true
+    },
+    {
+     "thr": 250,
+     "n_frames": 30,
+     "ari_mean": 0.7162,
+     "ari_ci95": [
+      0.6529,
+      0.7746
+     ],
+     "nclusters_mean": 8.467,
+     "nclusters_ci95": [
+      8.0667,
+      8.9
+     ],
+     "cut_eff_mean": 250,
+     "cut_eff_min": 250,
+     "cut_eff_max": 250,
+     "resolves": false
+    }
+   ]
+  },
+  "wide": {
+   "raw": "E2A_20260925-141002.jsonl.gz",
+   "rig": "uniform spiral, 21 orbs, arena, fw 3.23, 70mm shells touching within groups 6/5/4/3/2 on a 0.95 m ring + singleton centre, edge gaps ~81-98 cm, antennas one heading",
+   "firmware": [
+    "3.23"
+   ],
+   "truth_floors": [
+    150,
+    250
+   ],
+   "truth_stability": 0.956,
+   "truth_sizes": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "truth_file": "E2_arena_ground_truth_wide.json",
+   "block_len_frames": 10,
+   "n_boot": 2000,
+   "perfect_band": [
+    154,
+    246
+   ],
+   "perfect_floors": [
+    154,
+    158,
+    162,
+    170,
+    174,
+    178,
+    182,
+    186,
+    190,
+    194,
+    198,
+    202,
+    206,
+    210,
+    214,
+    218,
+    222,
+    226,
+    230,
+    234,
+    238,
+    242,
+    246
+   ],
+   "resolving_window": [
+    150,
+    246
+   ],
+   "adaptive_cut_unbound": {
+    "floors": [
+     150,
+     206
+    ],
+    "mean": 205.4,
+    "sd": 3.8,
+    "n_frames": 436
+   },
+   "strengths": {
+    "within_median": 253.5,
+    "between_median": 163.5,
+    "within_pairs": 35,
+    "between_pairs": 149,
+    "within_frac_saturated": 0.466
+   },
+   "sweep": [
+    {
+     "thr": 150,
+     "n_frames": 30,
+     "ari_mean": 0.9967,
+     "ari_ci95": [
+      0.9917,
+      1.0
+     ],
+     "nclusters_mean": 5.933,
+     "nclusters_ci95": [
+      5.8,
+      6.0
+     ],
+     "cut_eff_mean": 203.5,
+     "cut_eff_min": 194,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 154,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 206.6,
+     "cut_eff_min": 199,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 158,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 205.2,
+     "cut_eff_min": 198,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 162,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 201.5,
+     "cut_eff_min": 195,
+     "cut_eff_max": 208,
+     "resolves": true
+    },
+    {
+     "thr": 166,
+     "n_frames": 30,
+     "ari_mean": 0.9967,
+     "ari_ci95": [
+      0.9901,
+      1.0
+     ],
+     "nclusters_mean": 5.933,
+     "nclusters_ci95": [
+      5.8,
+      6.0
+     ],
+     "cut_eff_mean": 203.7,
+     "cut_eff_min": 194,
+     "cut_eff_max": 208,
+     "resolves": true
+    },
+    {
+     "thr": 170,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 205.7,
+     "cut_eff_min": 199,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 174,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 207.8,
+     "cut_eff_min": 204,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 178,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 203.4,
+     "cut_eff_min": 197,
+     "cut_eff_max": 208,
+     "resolves": true
+    },
+    {
+     "thr": 182,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 202.0,
+     "cut_eff_min": 196,
+     "cut_eff_max": 208,
+     "resolves": true
+    },
+    {
+     "thr": 186,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 207.7,
+     "cut_eff_min": 202,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 190,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 206.7,
+     "cut_eff_min": 200,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 194,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 207.1,
+     "cut_eff_min": 198,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 198,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 205.3,
+     "cut_eff_min": 199,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 202,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 207.5,
+     "cut_eff_min": 202,
+     "cut_eff_max": 210,
+     "resolves": true
+    },
+    {
+     "thr": 206,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 207.1,
+     "cut_eff_min": 206,
+     "cut_eff_max": 209,
+     "resolves": true
+    },
+    {
+     "thr": 210,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 210,
+     "cut_eff_min": 210,
+     "cut_eff_max": 210,
+     "resolves": true
+    },
+    {
+     "thr": 214,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 214,
+     "cut_eff_min": 214,
+     "cut_eff_max": 214,
+     "resolves": true
+    },
+    {
+     "thr": 218,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 218,
+     "cut_eff_min": 218,
+     "cut_eff_max": 218,
+     "resolves": true
+    },
+    {
+     "thr": 222,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 222,
+     "cut_eff_min": 222,
+     "cut_eff_max": 222,
+     "resolves": true
+    },
+    {
+     "thr": 226,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 226,
+     "cut_eff_min": 226,
+     "cut_eff_max": 226,
+     "resolves": true
+    },
+    {
+     "thr": 230,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 230,
+     "cut_eff_min": 230,
+     "cut_eff_max": 230,
+     "resolves": true
+    },
+    {
+     "thr": 234,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 234,
+     "cut_eff_min": 234,
+     "cut_eff_max": 234,
+     "resolves": true
+    },
+    {
+     "thr": 238,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 238,
+     "cut_eff_min": 238,
+     "cut_eff_max": 238,
+     "resolves": true
+    },
+    {
+     "thr": 242,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 242,
+     "cut_eff_min": 242,
+     "cut_eff_max": 242,
+     "resolves": true
+    },
+    {
+     "thr": 246,
+     "n_frames": 30,
+     "ari_mean": 1.0,
+     "ari_ci95": [
+      1.0,
+      1.0
+     ],
+     "nclusters_mean": 6,
+     "nclusters_ci95": [
+      6.0,
+      6.0
+     ],
+     "cut_eff_mean": 246,
+     "cut_eff_min": 246,
+     "cut_eff_max": 246,
+     "resolves": true
+    },
+    {
+     "thr": 250,
+     "n_frames": 30,
+     "ari_mean": 0.8426,
+     "ari_ci95": [
+      0.8318,
+      0.8491
+     ],
+     "nclusters_mean": 7.1,
+     "nclusters_ci95": [
+      7.0,
+      7.2667
+     ],
+     "cut_eff_mean": 250,
+     "cut_eff_min": 250,
+     "cut_eff_max": 250,
+     "resolves": false
+    }
+   ]
+  }
+ }
+}

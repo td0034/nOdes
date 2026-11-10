@@ -1,0 +1,39 @@
+{
+ "input": "e6_20260908-122436_e2_concurrent.jsonl.gz",
+ "frames": 4698,
+ "slots": 25,
+ "window_s": 0.5,
+ "note": "both sides driven by the firmware's post-EWMA matrix; the only remaining differences are the gap+flood code and the server floor",
+ "by_server_floor": {
+  "220": {
+   "pair_agreement": 0.4896,
+   "identical_pct": 8.2,
+   "ari": 0.2008,
+   "mean_k_firmware": 5.65,
+   "mean_k_server": 10.17,
+   "mean_thr_firmware": 116.0,
+   "mean_thr_server": 220,
+   "fw_below_200_pct": 88.3
+  },
+  "200": {
+   "pair_agreement": 0.8444,
+   "identical_pct": 36.3,
+   "ari": 0.7063,
+   "mean_k_firmware": 5.65,
+   "mean_k_server": 6.53,
+   "mean_thr_firmware": 116.0,
+   "mean_thr_server": 201.8,
+   "fw_below_200_pct": 88.3
+  },
+  "0": {
+   "pair_agreement": 0.9872,
+   "identical_pct": 87.8,
+   "ari": 0.9722,
+   "mean_k_firmware": 5.65,
+   "mean_k_server": 5.53,
+   "mean_thr_firmware": 116.0,
+   "mean_thr_server": 116.2,
+   "fw_below_200_pct": 88.3
+  }
+ }
+}

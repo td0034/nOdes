@@ -1,0 +1,9 @@
+{
+ "label": "e4_autorate",
+ "unix": 1782914402,
+ "flags": "--unicast --autorate --armin 10",
+ "rig": "e4_countsweep_dwell20",
+ "capture": "json",
+ "mode": "PROXIMITY",
+ "eligible_orbs": "25"
+}

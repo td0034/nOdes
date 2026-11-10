@@ -1,0 +1,155 @@
+{
+ "placed": "2026-09-25 11:10",
+ "positions_m": [
+  -0.28,
+  -0.21,
+  -0.12,
+  0.0,
+  0.15,
+  0.3135,
+  0.4917,
+  0.686,
+  0.8977,
+  1.1285,
+  1.3801,
+  1.6543,
+  1.9532,
+  2.2789,
+  2.634,
+  3.0211,
+  3.443,
+  3.9029,
+  4.4041,
+  4.9505,
+  5.5461
+ ],
+ "note": "contact line: old far-end orbs 19/20/21 moved to -28/-21/-12 cm (gaps 7/9/12 cm), old marks 0..555 unchanged; the 18 unmoved orbs carry their run-1 shake identities",
+ "orbs": {
+  "0065d0": {
+   "index": 1,
+   "pos_m": -0.28,
+   "firmware": "3.24",
+   "verified": "shake 2026-09-25 11:1x contact run"
+  },
+  "036018": {
+   "index": 2,
+   "pos_m": -0.21,
+   "firmware": "3.24",
+   "verified": "shake 2026-09-25 11:1x contact run"
+  },
+  "036028": {
+   "index": 3,
+   "pos_m": -0.12,
+   "firmware": "3.24",
+   "verified": "shake 2026-09-25 11:1x contact run"
+  },
+  "006944": {
+   "index": 4,
+   "pos_m": 0.0,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "0062e4": {
+   "index": 5,
+   "pos_m": 0.15,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "00662c": {
+   "index": 6,
+   "pos_m": 0.3135,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "00666c": {
+   "index": 7,
+   "pos_m": 0.4917,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "036038": {
+   "index": 8,
+   "pos_m": 0.686,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "006db4": {
+   "index": 9,
+   "pos_m": 0.8977,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "036054": {
+   "index": 10,
+   "pos_m": 1.1285,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "0718a0": {
+   "index": 11,
+   "pos_m": 1.3801,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "035eec": {
+   "index": 12,
+   "pos_m": 1.6543,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "0718c8": {
+   "index": 13,
+   "pos_m": 1.9532,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "006624": {
+   "index": 14,
+   "pos_m": 2.2789,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "036030": {
+   "index": 15,
+   "pos_m": 2.634,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "006604": {
+   "index": 16,
+   "pos_m": 3.0211,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "036034": {
+   "index": 17,
+   "pos_m": 3.443,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "07189c": {
+   "index": 18,
+   "pos_m": 3.9029,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "00661c": {
+   "index": 19,
+   "pos_m": 4.4041,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "07188c": {
+   "index": 20,
+   "pos_m": 4.9505,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  },
+  "0718a4": {
+   "index": 21,
+   "pos_m": 5.5461,
+   "firmware": "3.24",
+   "verified": "unmoved since run 1 shake (placements_20260925-1040)"
+  }
+ }
+}

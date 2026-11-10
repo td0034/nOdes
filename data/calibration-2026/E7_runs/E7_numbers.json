@@ -1,0 +1,84 @@
+{
+ "arena_localisation": {
+  "weighted_centroid": {
+   "n": 10,
+   "mean_m": 1.236,
+   "median_m": 1.119,
+   "rmse_m": 1.395,
+   "p90_m": 2.09
+  },
+  "multidimensional_scaling_median_m": 3.361,
+  "always_guess_centroid_mean_m": 1.41,
+  "range_compression_by_ring_radius_m": {
+   "0.94": 8.5,
+   "1.38": 5.1,
+   "2.38": 6.9
+  },
+  "largest_estimate_radius_m": 0.39,
+  "outer_ring_bearing_error_deg": {
+   "BL": 18,
+   "BR": 11,
+   "BB": 60
+  }
+ },
+ "arena_pairs": {
+  "orbs": 13,
+  "pairs": 76,
+  "distance_m": [
+   0.5,
+   4.12
+  ],
+  "strength": [
+   10,
+   167
+  ],
+  "spearman": -0.26
+ },
+ "office_pairs_25_august": {
+  "orbs": 7,
+  "pairs": 21,
+  "distance_m": [
+   0.65,
+   2.7
+  ],
+  "strength": [
+   132,
+   211
+  ],
+  "spearman": -0.21
+ },
+ "office_walk_25_august": {
+  "walked": [
+   "L",
+   "R",
+   "B",
+   "L",
+   "B",
+   "R",
+   "L",
+   "R",
+   "B",
+   "L",
+   "B",
+   "R",
+   "L"
+  ],
+  "strongest_anchor_at_each_visit": [
+   "L",
+   "R",
+   "B",
+   "L",
+   "B",
+   "R",
+   "L",
+   "R",
+   "B",
+   "L",
+   "B",
+   "R",
+   "L"
+  ],
+  "correct": 13,
+  "of": 13
+ }
+}

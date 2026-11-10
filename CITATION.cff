@@ -1,13 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this software or the calibration data, please cite it as below."
-title: "nOdes: a human-carried proximity swarm"
+message: "If you use this software or the captures, please cite the article and this release."
+title: "nOdes, a human-hybrid swarm: platform, captures and scoring code"
+version: 1.1.0
+date-released: 2026-11-10
 abstract: >-
-  nOdes is a swarm of handheld wireless orbs that sense who is with whom in a room
-  by inter-node Wi-Fi signal strength, cluster on it, and play that configuration
-  back to the people holding them as collective light and sound. This repository is
-  a curated replication kit: firmware, the central plane, the visualisers, the sound
-  layer, every experiment driver, and the calibration data behind the published
-  characterisation.
+  nOdes is a swarm of 27 handheld orbs built for group music-making. Each orb measures
+  the Wi-Fi signal strength of the orbs around it, the swarm groups nearby orbs into
+  clusters, and each cluster is shown as a colour and a sound. This repository holds
+  the firmware as source and as the binaries the orbs ran, the server, the visualisers,
+  the sound layer, the experiment drivers, the captures behind every number and figure
+  of the article below, the scoring code, a simulator, and one script that regenerates
+  every computed figure and table.
 type: software
 authors:
   - family-names: Didiot-Cook
@@ -23,12 +26,23 @@ authors:
     affiliation: "Department of Engineering Mathematics, University of Bristol"
 license: MIT
 repository-code: "https://github.com/td0034/nOdes"
+preferred-citation:
+  type: article
+  title: "nOdes, a human-hybrid swarm: characterising its proximity clustering from Wi-Fi signal strength against measured positions"
+  authors:
+    - family-names: Didiot-Cook
+      given-names: Tom
+    - family-names: Jones
+      given-names: Simon
+    - family-names: Hauert
+      given-names: Sabine
+  journal: "Frontiers in Robotics and AI"
+  status: submitted
+  year: 2026
 keywords:
   - human-swarm interaction
-  - tangible swarm
+  - human-hybrid swarm
   - RSSI proximity sensing
-  - proximity clustering
+  - single-linkage clustering
   - ESP-NOW
   - multimodal feedback
-  - self-characterising systems
-  - deployable HSI

@@ -7,6 +7,7 @@
 #include <cstring>
 #include <cerrno>
 #include <vector>
+#include <tuple>
 #include <pthread.h>
 #include <sched.h>
 #include <unistd.h>
@@ -45,7 +46,7 @@ constexpr int cpacket_size      = 128;
 // packet carries (n_prox = (size-64)/2), so mixed fleets coexist. Packet head is
 // 64 bytes, so max report packet = 64 + 2*PROX_MAX bytes.
 constexpr int PROX_MAX          = 16;
-// @orb-version: 2.6
+// @orb-version: 2.7
 constexpr char multicast_ip[]   = "239.255.0.1";
 constexpr int port              = 5000;
 constexpr int bridge_port       = 5002;  // MODE_BRIDGE_AV colour ingress (loopback)
@@ -1546,7 +1547,16 @@ private:
         float lat_swms = prompt_settings.get("GLOBAL", "cluster_switch_ms", -1.0f);
         float lat_ftau = prompt_settings.get("GLOBAL", "fast_decay_tau", -1.0f);
         if (!meas_fp) {
-            meas_fp = fopen("/tmp/orb_latency.csv", "a");
+            // Durable path: the session capture folder (backed up with every session),
+            // falling back to /tmp only if it is missing. /tmp alone lost every
+            // session's latency record at each reboot, including the 2026-09-08 crash.
+            std::string lat_path = "/tmp/orb_latency.csv";
+            if (const char* home = getenv("HOME")) {
+                std::string dir = std::string(home) + "/nodes_sessions";
+                struct stat st;
+                if (stat(dir.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) lat_path = dir + "/orb_latency.csv";
+            }
+            meas_fp = fopen(lat_path.c_str(), "a");
             if (meas_fp) {
                 fseek(meas_fp, 0, SEEK_END);
                 if (ftell(meas_fp) == 0) {
@@ -1651,6 +1661,31 @@ private:
             }
             // Only split if the gap is meaningful (>5)
             if (best_gap <= 5) cluster_thresh = all_strengths[mid];
+        }
+
+        // Tree selector (N4 A/B, 2026-10-19; off unless prompt_settings.csv says
+        // GLOBAL,cluster_selector,1). The clustering at a cut depends only on the
+        // links of the maximum spanning tree, so look for the biggest jump among
+        // those n-1 strengths instead of among all pairs. Mirrors
+        // tools/metric_datum.py spanning_tree_cut(): no margin, no upper-half
+        // restriction. Smoothing and the floor below still apply as configured;
+        // set cluster_min_thresh 0 for the pure arm.
+        if ((int)prompt_settings.get("GLOBAL", "cluster_selector", 0.0f) == 1) {
+            std::vector<std::tuple<uint8_t,int,int>> edges;
+            for (auto [k1, v1] : slot_map)
+                for (auto [k2, v2] : slot_map)
+                    if (v1 < v2 && sym[v1][v2] > 0) edges.emplace_back(sym[v1][v2], v1, v2);
+            std::sort(edges.begin(), edges.end(), [](auto& a, auto& b){ return std::get<0>(a) > std::get<0>(b); });
+            int parent[max_orbs]; for (int i = 0; i < max_orbs; i++) parent[i] = i;
+            auto find = [&](int x){ while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+            std::vector<int> tree;
+            for (auto& [w, a, b] : edges) { int ra = find(a), rb = find(b); if (ra != rb) { parent[ra] = rb; tree.push_back(w); } }
+            std::sort(tree.begin(), tree.end());
+            if (tree.size() >= 2) {
+                size_t bi = 1;
+                for (size_t i = 2; i < tree.size(); i++) if (tree[i] - tree[i-1] > tree[bi] - tree[bi-1]) bi = i;
+                cluster_thresh = (uint8_t)((tree[bi] + tree[bi-1]) / 2);
+            } else cluster_thresh = 230;
         }
 
         // Smooth the adaptive threshold — frame-to-frame jitter here makes

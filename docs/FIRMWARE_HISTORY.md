@@ -67,7 +67,7 @@ Going forward, new commits that touch `client/main/hello_world_main.c` get a `[f
 - v3.15–v3.16 smooth the **input** (`sym` matrix) with an EWMA, because the output hysteresis alone couldn't absorb multi-hundred-millisecond stable-but-wrong states. v3.15 had a rounding bug (smoothed could only drift upward); v3.16 fixed it with a 5% symmetric blend.
 - v3.17 is the visible-clustering milestone: slot collisions at ≥ 7 orbs were corrupting the mutual-strength matrix, and golden-ratio hue hashing was bunching sibling-cluster colours on the wheel. Replacing self-assigned `serial & 0x1F` with a Knuth hash + collision detect/rehash, and using an 8-colour explicit palette, made clusters read as distinct on-hand groupings in ad-hoc mode — matching what infrastructure mode shows.
 
-**From v3.17 onward, clustering works identically in ad-hoc mode (no server, orbs meshing over ESP-NOW) and infrastructure mode (server driving via the Ruckus AP).** The firmware's `compute_cluster_ids` is a line-for-line port of the server's adaptive-gap flood-fill at `multicast_sender.cpp` ≈ line 1100, fed by the NxN matrix every orb assembles locally from the 17-B ESP-NOW frame.
+**From v3.17 onward, both regimes run the same clustering code, with different processing around it.** The firmware's `compute_cluster_ids` uses the same gap rule and flood-fill as the server (`server/src/multicast_sender.cpp`), fed by the matrix each orb assembles from the ESP-NOW frames it hears. The stages around that code differ. The server uses ten reported neighbours, a 6 s link hold, cut smoothing, a floor of 220 on the cut and a 400 ms debounce. The orb uses six neighbours, a link hold of about 0.4 s, no floor, no cut smoothing and a ten-frame label hold. The two regimes therefore do not always report the same clusters. The article lists every difference in its Table 1 and measures the agreement in supplementary Section S7. *(Corrected November 2026. This paragraph previously said that clustering works identically in the two regimes and that the firmware routine is a line-for-line port. That was true of the clustering routine only.)*
 
 ## The ad-hoc audio brownout (v3.18–v3.22) — why the fleet sits on v3.17
 
@@ -103,6 +103,12 @@ resolution. All reachable devices were OTA'd back to v3.23 on 2026-08-11
 **A deliberate 3.23-vs-3.24 A/B (cluster formability vs close-range
 resolution) is pending** — it matters for both the spatial-audio beacons and
 the study's mixing-entropy construct.
+
+*Update, November 2026.* On 25 September 2026 the fleet ran 3.24 for three captures of the
+article (the graduated line twice and the anchor rig) and was returned to 3.23 the same day
+for the rest. The 3.24 source and binary are in `client/firmware-3.24/`, with a README that
+lists the captures. The article reports what the two mappings change (Sections 3.4 and 4.5,
+supplementary Section S3).
 
 New device class while we're here: **speaker beacons** — USB-powered opened
 orbs running stock fleet firmware, parked at speakers as RSSI anchors for the

@@ -19,6 +19,10 @@ comment marker read by a `prepare-commit-msg` hook, which appends one
 
 ## Current versions (2026-08-25)
 
+> Note, November 2026: this table records the state on 25 August 2026. On 25 September 2026
+> the fleet ran firmware 3.24 for three captures of the article and was returned to 3.23 the
+> same day. See `client/firmware-3.24/README.md`.
+
 | Tag   | Version | Notes |
 |-------|---------|-------|
 | fw    | 3.23    | **Deployed fleet-wide** (orbs report 3.23; includes the three speaker-beacon boards `006dc4`/`0069a4`/`006740` — the last OTA'd up from v1.0, a Venice-era drawer orb, on 2026-08-18). Top-PROX_N=10 RSSI report, 84-B uplink, md5 `bd5364a5b94f30cf8d9e05b05262c870` — staged at `server/espidf_orb.bin` AND currently in `client/build/` (what the dock's `:8000 --directory client/build` OTA server serves). **v3.24 (de-saturated mapping, commit `c0b0858`) is PARKED**: bench showed clusters harder to achieve; reverted 2026-08-11, source re-pinned to 3.23; `071934` (offline at revert) still carries 3.24; 3.23-vs-3.24 A/B pending. See FIRMWARE_HISTORY.md. |

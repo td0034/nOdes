@@ -1,0 +1,149 @@
+{
+ "experiment": "E1_arena_headtohead",
+ "orbs": 18,
+ "date": "2026-09-25",
+ "method": "per-frame ARI of top-k clustering vs top-10 reference (server/scripts/topk_ablation.py cluster_topk/adjusted_rand), floor=200 as for the June numbers; ari = mean of the three pass means, sd = population sd of the pass means (June convention); ari_floor220 given for the deployed floor",
+ "merged": {
+  "rig": "E1 near 6/5/4/3 row, centres 0/50/250/300 cm, edge gaps 30/182/34 cm, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back",
+  "n": 3,
+  "ari": {
+   "2": 0.625,
+   "3": 0.756,
+   "4": 0.859,
+   "5": 0.862,
+   "6": 0.881,
+   "7": 0.93,
+   "8": 0.989,
+   "9": 0.999,
+   "10": 1.0
+  },
+  "sd": {
+   "2": 0.111,
+   "3": 0.086,
+   "4": 0.142,
+   "5": 0.147,
+   "6": 0.116,
+   "7": 0.077,
+   "8": 0.01,
+   "9": 0.002,
+   "10": 0.0
+  },
+  "ari_floor220": {
+   "2": 0.674,
+   "3": 0.813,
+   "4": 0.919,
+   "5": 0.921,
+   "6": 0.937,
+   "7": 0.993,
+   "8": 0.998,
+   "9": 0.999,
+   "10": 1.0
+  },
+  "per_pass_k6_floor200": [
+   0.928,
+   0.994,
+   0.721
+  ],
+  "per_pass_k6_floor220": [
+   0.997,
+   1.0,
+   0.814
+  ],
+  "frames": [
+   2727,
+   2825,
+   2821
+  ],
+  "tags": [
+   "E1 near 6/5/4/3 row, centres 0/50/250/300 cm, edge gaps 30/182/34 cm, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass A",
+   "E1 near 6/5/4/3 row, centres 0/50/250/300 cm, edge gaps 30/182/34 cm, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass B (re-settled)",
+   "E1 near 6/5/4/3 row, centres 0/50/250/300 cm, edge gaps 30/182/34 cm, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass C (re-settled)"
+  ]
+ },
+ "wide": {
+  "rig": "E1 wide 6/5/4/3 on corners of a 3 m square of centres, edge gaps ~2.8 m, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back",
+  "n": 3,
+  "ari": {
+   "2": 0.713,
+   "3": 0.888,
+   "4": 0.947,
+   "5": 0.957,
+   "6": 0.981,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "sd": {
+   "2": 0.036,
+   "3": 0.033,
+   "4": 0.039,
+   "5": 0.041,
+   "6": 0.027,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0
+  },
+  "ari_floor220": {
+   "2": 0.713,
+   "3": 0.888,
+   "4": 0.947,
+   "5": 0.957,
+   "6": 0.981,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "per_pass_k6_floor200": [
+   0.943,
+   1.0,
+   1.0
+  ],
+  "per_pass_k6_floor220": [
+   0.943,
+   1.0,
+   1.0
+  ],
+  "frames": [
+   2848,
+   2871,
+   2904
+  ],
+  "tags": [
+   "E1 wide 6/5/4/3 on corners of a 3 m square of centres, edge gaps ~2.8 m, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass A",
+   "E1 wide 6/5/4/3 on corners of a 3 m square of centres, edge gaps ~2.8 m, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass B (re-settled)",
+   "E1 wide 6/5/4/3 on corners of a 3 m square of centres, edge gaps ~2.8 m, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass C (re-settled)"
+  ]
+ },
+ "ci95_floor200": {
+  "merged": {
+   "6": [
+    0.725,
+    0.994
+   ],
+   "8": [
+    0.977,
+    1.0
+   ]
+  },
+  "wide": {
+   "6": [
+    0.944,
+    1.0
+   ],
+   "8": [
+    1.0,
+    1.0
+   ]
+  },
+  "k6_diff_wide_minus_near": {
+   "point": 0.1,
+   "ci95": [
+    -0.015,
+    0.247
+   ]
+  }
+ }
+}

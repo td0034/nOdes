@@ -2,7 +2,7 @@
 """e6_handover.py — E6 analysis: what the fleet does when the server goes silent.
 
 Consumes the sniffer captures written by tools/e6_capture.py and reports the
-measures in the E6 handover protocol (development repository), section 4.
+measures in E6_HANDOVER_PROTOCOL.md (development repository) section 4.
 
     python3 tools/e6_handover.py analyse                 # all runs in E6_runs/raw
     python3 tools/e6_handover.py analyse --run e6_*.jsonl.gz

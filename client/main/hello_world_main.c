@@ -1801,7 +1801,7 @@ static int compute_cluster_ids(int my_slot, int cluster_id[MAX_ORBS]) {
             int8_t rv = rssi_matrix[b];
             if (rv <= -127) continue;
             if ((now - rssi_last_seen[b]) > RSSI_STALE_US) continue;
-            int val = (((int)rv + 100) * 255) / 100;   // de-saturated (match compute_topN_strengths)
+            int val = ((int)rv + 100) * 3;   // saturating map, same as compute_topN_strengths (3.23). The 11 Aug revert to 3.23 left this line on the parked 3.24 *255/100 map, so a rebuild mixed two mappings in the ad-hoc matrix.
             if (val < 0) val = 0;
             if (val > 255) val = 255;
             peer_matrix[my_slot][b] = (uint8_t)val;

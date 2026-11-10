@@ -8,6 +8,8 @@ Usage:  tools/e4_plot.py autorate [fixed50 ...]
   reads network_testing/captures/net_agg_*_<label>.csv for each label.
 """
 import csv, glob, os, sys, statistics as st
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gzopen import gzopen
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -18,8 +20,8 @@ CEIL, FLOOR = 50.0, 10  # --rate ceiling, --armin floor
 
 def load(label):
     rows = []
-    for f in sorted(glob.glob(f"{CAP}/net_agg_*_{label}.csv")):
-        rows += list(csv.DictReader(open(f)))
+    for f in sorted(glob.glob(f"{CAP}/net_agg_*_{label}.csv*")):
+        rows += list(csv.DictReader(gzopen(f)))
     byn = {}
     for r in rows:
         try:

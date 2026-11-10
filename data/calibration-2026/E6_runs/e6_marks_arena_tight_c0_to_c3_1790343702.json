@@ -1,0 +1,8 @@
+{
+  "server_pid": 5499,
+  "capture_started": 1790343702.2546911,
+  "C0_baseline": 1790343706.2547624,
+  "C1_departure_SIGSTOP": 1790343766.2549062,
+  "C3_return_SIGCONT": 1790343856.2550483,
+  "finished": 1790343916.2552185
+}

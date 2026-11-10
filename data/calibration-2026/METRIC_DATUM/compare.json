@@ -1,0 +1,990 @@
+{
+ "methods": {
+  "e1_near_A": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 0.878,
+     "exact_pct": 72.0,
+     "clusters": 3.71
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 208
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 208
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.811,
+     "exact_pct": 6.0,
+     "clusters": 3.06
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 172
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 208
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 208
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.687,
+     "exact_pct": 0.0,
+     "clusters": 2.68
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 3
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 0.902,
+     "exact_pct": 40.7,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "e1_near_B": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 206
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 206
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.771,
+     "exact_pct": 0.0,
+     "clusters": 2.92
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 168
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 206
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 206
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 3
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.003,
+     "exact_pct": 0.0,
+     "clusters": 1.01
+    },
+    "oracle": {
+     "ari": 0.789,
+     "exact_pct": 15.3,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "e1_near_C": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 0.882,
+     "exact_pct": 67.3,
+     "clusters": 5.27
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 0.682,
+     "exact_pct": 2.7,
+     "clusters": 4.43
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 224
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.588,
+     "exact_pct": 5.3,
+     "clusters": 2.42
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 224
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.87,
+     "exact_pct": 35.3,
+     "clusters": 3.35
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 154
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 180
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 0.999,
+     "exact_pct": 99.3,
+     "clusters": 3.99
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 224
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 0.999,
+     "exact_pct": 99.3,
+     "clusters": 3.99
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 224
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.519,
+     "exact_pct": 0.0,
+     "clusters": 2.2
+    },
+    "oracle": {
+     "ari": 0.8,
+     "exact_pct": 0.7,
+     "clusters": 3.01,
+     "param": 3
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.449,
+     "exact_pct": 0.0,
+     "clusters": 2
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.018,
+     "exact_pct": 0.0,
+     "clusters": 1.04
+    },
+    "oracle": {
+     "ari": 0.77,
+     "exact_pct": 19.3,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "e1_wide_A": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 178
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 178
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 178
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 178
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.799,
+     "exact_pct": 0.0,
+     "clusters": 3
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 3
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.799,
+     "exact_pct": 0.0,
+     "clusters": 3
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "e1_wide_B": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.799,
+     "exact_pct": 0.0,
+     "clusters": 3
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 3
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.799,
+     "exact_pct": 0.0,
+     "clusters": 3
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 0.998,
+     "exact_pct": 98.7,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "e1_wide_C": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 150
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 182
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.837,
+     "exact_pct": 19.3,
+     "clusters": 3.19
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 2
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.726,
+     "exact_pct": 0.7,
+     "clusters": 2.97
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 4,
+     "param": 4
+    }
+   }
+  },
+  "spiral_tight": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 0.951,
+     "exact_pct": 0.7,
+     "clusters": 5.01
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 0.886,
+     "exact_pct": 0.7,
+     "clusters": 4.64
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 230
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 230
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.966,
+     "exact_pct": 0.0,
+     "clusters": 5
+    },
+    "oracle": {
+     "ari": 0.966,
+     "exact_pct": 0.0,
+     "clusters": 5,
+     "param": 150
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.386,
+     "exact_pct": 0.0,
+     "clusters": 2.24
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 210
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 0.95,
+     "exact_pct": 0.0,
+     "clusters": 5
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 230
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 0.933,
+     "exact_pct": 0.0,
+     "clusters": 6
+    },
+    "oracle": {
+     "ari": 0.983,
+     "exact_pct": 0.0,
+     "clusters": 7,
+     "param": 230
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.874,
+     "exact_pct": 0.0,
+     "clusters": 4.62
+    },
+    "oracle": {
+     "ari": 0.934,
+     "exact_pct": 40.7,
+     "clusters": 6.59,
+     "param": 2
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.444,
+     "exact_pct": 0.0,
+     "clusters": 2.53
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 0.511,
+     "exact_pct": 0.0,
+     "clusters": 6,
+     "param": 6
+    }
+   }
+  },
+  "spiral_wide": {
+   "Deployed: threshold graph, upper-half gap rule, floor 220 (server)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6
+    }
+   },
+   "Deployed: threshold graph, upper-half gap rule, no floor (orb)": {
+    "auto": {
+     "ari": 0.999,
+     "exact_pct": 98.7,
+     "clusters": 5.99
+    }
+   },
+   "Fixed threshold graph (badge-style)": {
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 200
+    }
+   },
+   "Single linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 200
+    }
+   },
+   "Complete linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.954,
+     "exact_pct": 0.0,
+     "clusters": 5
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 176
+    }
+   },
+   "Average linkage, largest drop in dendrogram": {
+    "auto": {
+     "ari": 0.954,
+     "exact_pct": 7.3,
+     "clusters": 5.07
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 188
+    }
+   },
+   "DBSCAN, minPts 2 (eps = 220)": {
+    "auto": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6
+    },
+    "oracle": {
+     "ari": 1.0,
+     "exact_pct": 100.0,
+     "clusters": 6,
+     "param": 200
+    }
+   },
+   "DBSCAN, minPts 3 (eps = 220)": {
+    "auto": {
+     "ari": 0.983,
+     "exact_pct": 0.0,
+     "clusters": 7
+    },
+    "oracle": {
+     "ari": 0.983,
+     "exact_pct": 0.0,
+     "clusters": 7,
+     "param": 200
+    }
+   },
+   "Mutual kNN components, k chosen by modularity": {
+    "auto": {
+     "ari": 0.811,
+     "exact_pct": 0.0,
+     "clusters": 4.01
+    },
+    "oracle": {
+     "ari": 0.95,
+     "exact_pct": 70.7,
+     "clusters": 6.33,
+     "param": 2
+    }
+   },
+   "Greedy modularity on the weighted graph": {
+    "auto": {
+     "ari": 0.557,
+     "exact_pct": 0.0,
+     "clusters": 2.96
+    }
+   },
+   "Spectral, k by eigengap": {
+    "auto": {
+     "ari": 0.0,
+     "exact_pct": 0.0,
+     "clusters": 1
+    },
+    "oracle": {
+     "ari": 0.727,
+     "exact_pct": 0.0,
+     "clusters": 6,
+     "param": 6
+    }
+   }
+  }
+ },
+ "order": [
+  "e1_near_A",
+  "e1_near_B",
+  "e1_near_C",
+  "e1_wide_A",
+  "e1_wide_B",
+  "e1_wide_C",
+  "spiral_tight",
+  "spiral_wide"
+ ]
+}

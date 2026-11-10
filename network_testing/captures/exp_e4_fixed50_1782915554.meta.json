@@ -1,0 +1,9 @@
+{
+ "label": "e4_fixed50",
+ "unix": 1782915554,
+ "flags": "--unicast --rate 50",
+ "rig": "e4_countsweep_dwell20_FIXED",
+ "capture": "json",
+ "mode": "PROXIMITY",
+ "eligible_orbs": "23"
+}

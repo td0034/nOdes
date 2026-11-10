@@ -1,0 +1,12 @@
+{
+ "tool": "topk_ablation",
+ "iso": "2026-09-25T15:12:02",
+ "src": "/tmp/orb_data",
+ "secs": 120.0,
+ "tag": "E1 near 6/5/4/3 row, centres 0/50/250/300 cm, edge gaps 30/182/34 cm, 70mm shells touching, 18 orbs, arena, fw 3.23, antennas to back, pass B (re-settled)",
+ "mode": "PROXIMITY",
+ "num_orbs": 18,
+ "firmwares": [
+  "3.23"
+ ]
+}

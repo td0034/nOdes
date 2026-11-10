@@ -44,7 +44,9 @@ runbooks: `docs/` (see "Where truth lives").
   Broadcast has two pacers: one-shot 2ms after multicast RX, and a 50Hz
   standalone timer gated on `online_watchdog` (keeps running server-silent).
 - Firmware `compute_cluster_ids` mirrors the server's adaptive-gap flood-fill —
-  **keep the two implementations in sync** when touching either.
+  **keep the two implementations in sync** when touching either. Only the clustering routine
+  is shared: the processing around it differs between the server and the orb (neighbours
+  reported, link hold, cut smoothing, floor, debounce), as the article's Table 1 lists.
 - SD-card code was removed to save ~66KB — don't reintroduce fatfs/sdmmc/vfs.
 
 ## Build, release, versioning

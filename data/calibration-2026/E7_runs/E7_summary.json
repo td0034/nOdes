@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-08 15:01",
+  "generated": "2026-09-25 12:18",
   "beta": 2.0,
   "runs": [
     {
@@ -721,6 +721,874 @@
                 -2.303
               ],
               "err_m": 2.593
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "e7_20260925-120841_n07_arena_front_mid.jsonl.gz",
+      "label": "n07_arena_front_mid",
+      "note": "arena 6x6, fw 3.24, anchors on matched stands antennas at centre, 7 free orbs FL/FR/FB/MLR/MLB/MRB/CEN one heading antenna toward back, 10 orbs on radio (spares asleep), placements hand-verified; left anchor reads ~15-20 above right on every orb",
+      "n_free": 7,
+      "n_snaps": 600,
+      "estimators": {
+        "wcl": {
+          "stats": {
+            "n": 7,
+            "mean_m": 0.863,
+            "median_m": 0.976,
+            "rmse_m": 0.942,
+            "p90_m": 1.197
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                -0.181,
+                0.239
+              ],
+              "err_m": 1.107
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                0.012,
+                0.249
+              ],
+              "err_m": 1.259
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                0.062,
+                -0.222
+              ],
+              "err_m": 1.155
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -0.111,
+                0.149
+              ],
+              "err_m": 0.797
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -0.235,
+                -0.087
+              ],
+              "err_m": 0.692
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                -0.027,
+                0.03
+              ],
+              "err_m": 0.976
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -0.043,
+                -0.037
+              ],
+              "err_m": 0.057
+            }
+          }
+        },
+        "amds": {
+          "stats": {
+            "n": 7,
+            "mean_m": 3.722,
+            "median_m": 3.168,
+            "rmse_m": 4.085,
+            "p90_m": 5.44
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                -3.232,
+                4.355
+              ],
+              "err_m": 4.196
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                -1.836,
+                1.621
+              ],
+              "err_m": 3.168
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                2.311,
+                -3.027
+              ],
+              "err_m": 2.84
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -1.092,
+                3.713
+              ],
+              "err_m": 2.982
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -7.152,
+                -3.935
+              ],
+              "err_m": 7.226
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                0.181,
+                0.773
+              ],
+              "err_m": 1.394
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -4.225,
+                -0.461
+              ],
+              "err_m": 4.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "e7_20260925-121053_n07_arena_front_mid_v2.jsonl.gz",
+      "label": "n07_arena_front_mid_v2",
+      "note": "arena 6x6, fw 3.24, REDO after anchor mounts adjusted (right beacon was reading ~15-20 low; now FR reads right 164 strongest); 7 free orbs FL/FR/FB/MLR/MLB/MRB/CEN one heading antenna toward back, 10 orbs on radio, placements hand-verified",
+      "n_free": 7,
+      "n_snaps": 600,
+      "estimators": {
+        "wcl": {
+          "stats": {
+            "n": 7,
+            "mean_m": 0.87,
+            "median_m": 0.95,
+            "rmse_m": 0.946,
+            "p90_m": 1.182
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                -0.266,
+                -0.024
+              ],
+              "err_m": 1.168
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                0.18,
+                0.208
+              ],
+              "err_m": 1.12
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                0.026,
+                -0.174
+              ],
+              "err_m": 1.203
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -0.058,
+                0.105
+              ],
+              "err_m": 0.835
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -0.124,
+                -0.118
+              ],
+              "err_m": 0.772
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                -0.008,
+                0.009
+              ],
+              "err_m": 0.95
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -0.045,
+                0.009
+              ],
+              "err_m": 0.046
+            }
+          }
+        },
+        "amds": {
+          "stats": {
+            "n": 7,
+            "mean_m": 3.964,
+            "median_m": 3.343,
+            "rmse_m": 4.626,
+            "p90_m": 7.376
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                2.134,
+                0.346
+              ],
+              "err_m": 3.343
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                0.671,
+                -0.266
+              ],
+              "err_m": 1.087
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                1.051,
+                -2.309
+              ],
+              "err_m": 1.405
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -5.448,
+                5.762
+              ],
+              "err_m": 7.277
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -5.698,
+                -6.192
+              ],
+              "err_m": 7.525
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                -0.84,
+                2.027
+              ],
+              "err_m": 2.994
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -4.084,
+                -0.521
+              ],
+              "err_m": 4.117
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "e7_20260925-121453_n10_arena_all13.jsonl.gz",
+      "label": "n10_arena_all13",
+      "note": "arena 6x6, fw 3.24, anchors on matched stands (adjusted 12:10) antennas at centre; 10 free orbs FL/FR/FB/MLR/MLB/MRB/CEN/BL/BR/BB one heading antenna toward back; 13 orbs on radio so each reports 10 of 12 neighbours (truncation stage); placements hand-verified + e7_verify all ok",
+      "n_free": 10,
+      "n_snaps": 600,
+      "estimators": {
+        "wcl": {
+          "stats": {
+            "n": 10,
+            "mean_m": 1.236,
+            "median_m": 1.119,
+            "rmse_m": 1.395,
+            "p90_m": 2.09
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                -0.354,
+                -0.057
+              ],
+              "err_m": 1.122
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                0.179,
+                0.217
+              ],
+              "err_m": 1.117
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                0.032,
+                -0.17
+              ],
+              "err_m": 1.206
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -0.05,
+                0.113
+              ],
+              "err_m": 0.827
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -0.135,
+                -0.122
+              ],
+              "err_m": 0.761
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                -0.007,
+                0.025
+              ],
+              "err_m": 0.956
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -0.06,
+                0.005
+              ],
+              "err_m": 0.06
+            },
+            "0718a0": {
+              "point": "BL",
+              "truth": [
+                -2.058,
+                1.188
+              ],
+              "est": [
+                -0.261,
+                0.293
+              ],
+              "err_m": 2.007
+            },
+            "0718c8": {
+              "point": "BR",
+              "truth": [
+                2.058,
+                1.188
+              ],
+              "est": [
+                0.29,
+                0.102
+              ],
+              "err_m": 2.075
+            },
+            "00662c": {
+              "point": "BB",
+              "truth": [
+                0.0,
+                -2.376
+              ],
+              "est": [
+                -0.284,
+                -0.164
+              ],
+              "err_m": 2.23
+            }
+          }
+        },
+        "amds": {
+          "stats": {
+            "n": 10,
+            "mean_m": 4.728,
+            "median_m": 3.361,
+            "rmse_m": 5.563,
+            "p90_m": 8.108
+          },
+          "per_orb": {
+            "0718a4": {
+              "point": "FL",
+              "truth": [
+                -1.192,
+                0.688
+              ],
+              "est": [
+                2.272,
+                -0.554
+              ],
+              "err_m": 3.68
+            },
+            "07188c": {
+              "point": "FR",
+              "truth": [
+                1.192,
+                0.688
+              ],
+              "est": [
+                2.023,
+                -0.089
+              ],
+              "err_m": 1.138
+            },
+            "07189c": {
+              "point": "FB",
+              "truth": [
+                0.0,
+                -1.376
+              ],
+              "est": [
+                -0.777,
+                -3.098
+              ],
+              "err_m": 1.889
+            },
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                2.246,
+                8.548
+              ],
+              "err_m": 7.935
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                7.655,
+                -4.165
+              ],
+              "err_m": 9.238
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                1.589,
+                2.473
+              ],
+              "err_m": 3.043
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                7.841,
+                1.492
+              ],
+              "err_m": 7.982
+            },
+            "0718a0": {
+              "point": "BL",
+              "truth": [
+                -2.058,
+                1.188
+              ],
+              "est": [
+                -2.73,
+                -1.286
+              ],
+              "err_m": 2.564
+            },
+            "0718c8": {
+              "point": "BR",
+              "truth": [
+                2.058,
+                1.188
+              ],
+              "est": [
+                -0.097,
+                0.963
+              ],
+              "err_m": 2.167
+            },
+            "00662c": {
+              "point": "BB",
+              "truth": [
+                0.0,
+                -2.376
+              ],
+              "est": [
+                -5.672,
+                2.753
+              ],
+              "err_m": 7.647
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "e7_20260925-121704_n07_arena_behind_mid.jsonl.gz",
+      "label": "n07_arena_behind_mid",
+      "note": "arena 6x6, fw 3.24, same tape and anchors as n10_arena_all13; front trio FL/FR/FB slept (z) so 10 orbs on radio, no top-10 truncation; 7 free orbs BL/BR/BB/MLR/MLB/MRB/CEN; compare behind trio against the 13-orb stage",
+      "n_free": 7,
+      "n_snaps": 600,
+      "estimators": {
+        "wcl": {
+          "stats": {
+            "n": 7,
+            "mean_m": 1.27,
+            "median_m": 0.959,
+            "rmse_m": 1.484,
+            "p90_m": 2.126
+          },
+          "per_orb": {
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -0.054,
+                0.124
+              ],
+              "err_m": 0.816
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -0.115,
+                -0.109
+              ],
+              "err_m": 0.784
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                -0.01,
+                0.024
+              ],
+              "err_m": 0.959
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -0.038,
+                0.011
+              ],
+              "err_m": 0.039
+            },
+            "0718a0": {
+              "point": "BL",
+              "truth": [
+                -2.058,
+                1.188
+              ],
+              "est": [
+                -0.242,
+                0.131
+              ],
+              "err_m": 2.101
+            },
+            "0718c8": {
+              "point": "BR",
+              "truth": [
+                2.058,
+                1.188
+              ],
+              "est": [
+                0.371,
+                0.062
+              ],
+              "err_m": 2.028
+            },
+            "00662c": {
+              "point": "BB",
+              "truth": [
+                0.0,
+                -2.376
+              ],
+              "est": [
+                -0.061,
+                -0.214
+              ],
+              "err_m": 2.163
+            }
+          }
+        },
+        "amds": {
+          "stats": {
+            "n": 7,
+            "mean_m": 2.67,
+            "median_m": 3.074,
+            "rmse_m": 2.93,
+            "p90_m": 4.116
+          },
+          "per_orb": {
+            "035eec": {
+              "point": "MLR",
+              "truth": [
+                0.0,
+                0.938
+              ],
+              "est": [
+                -0.082,
+                -0.392
+              ],
+              "err_m": 1.333
+            },
+            "00661c": {
+              "point": "MLB",
+              "truth": [
+                -0.812,
+                -0.469
+              ],
+              "est": [
+                -5.263,
+                -1.003
+              ],
+              "err_m": 4.483
+            },
+            "036034": {
+              "point": "MRB",
+              "truth": [
+                0.812,
+                -0.469
+              ],
+              "est": [
+                0.081,
+                0.947
+              ],
+              "err_m": 1.594
+            },
+            "006604": {
+              "point": "CEN",
+              "truth": [
+                0.0,
+                0.0
+              ],
+              "est": [
+                -3.154,
+                2.244
+              ],
+              "err_m": 3.87
+            },
+            "0718a0": {
+              "point": "BL",
+              "truth": [
+                -2.058,
+                1.188
+              ],
+              "est": [
+                0.938,
+                0.498
+              ],
+              "err_m": 3.074
+            },
+            "0718c8": {
+              "point": "BR",
+              "truth": [
+                2.058,
+                1.188
+              ],
+              "est": [
+                0.918,
+                0.788
+              ],
+              "err_m": 1.208
+            },
+            "00662c": {
+              "point": "BB",
+              "truth": [
+                0.0,
+                -2.376
+              ],
+              "est": [
+                1.962,
+                -4.816
+              ],
+              "err_m": 3.131
             }
           }
         }
