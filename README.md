@@ -226,7 +226,7 @@ consequences for firmware updates (see *Safety-critical invariants*).
 Access point: a Ruckus R500 on the 2.4 GHz band (802.11g/n, 20 MHz, automatic channel
 selection among channels 1 to 11, minimum rate 24 Mbit/s, beacon interval 100 ms, DTIM 1).
 The article's supplementary Section S6 gives the settings as read from the access point on
-11 November 2026. The channel was not reserved and the channel in use on each capture day
+11 November 2026. They have not been changed since the access point was set up. The channel was not reserved and the channel in use on each capture day
 was not logged. Start the server with `--unicast`: it then sends a copy of each frame to
 every orb's own address and sends to the multicast address only on every tenth frame, so
 that a new orb can join. Every delivery capture of the article was made that way. Above
