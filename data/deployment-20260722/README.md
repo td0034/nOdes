@@ -1,13 +1,13 @@
 # The 22 July 2026 deployment recording
 
 `capture-20260722-135552.jsonl.gz` is the server's recording of one ordinary session with
-the fleet: 46.7 minutes, 55,902 frames, about 21 orbs in play. It is the input to the
+the fleet: 46.7 minutes, 55,902 rows, about 21 orbs in play. It is the input to the
 supplementary section "The 22 July deployment recording" of the article and to the figure
 `data/calibration-2026/figs/F1_topology_churn.png`.
 
 ## What is in it
 
-One JSON object per server frame, with these fields only:
+One JSON object per row, 20 rows per second, with these fields only:
 
 | Field | Meaning |
 |---|---|
@@ -22,8 +22,10 @@ One JSON object per server frame, with these fields only:
 | `miss_ratio` | the server's running ratio of missed replies |
 
 Every field describes the whole fleet. The file holds no orb identity, no audio, no video
-and nothing that identifies a person. It was written by `tools/orb_capture.py` at about 20
-frames per second.
+and nothing that identifies a person. It was written by `tools/orb_capture.py`, which reads the
+server's latest frame 20 times per second. The server sent 14.5 frames per second on
+average during the session, so about a third of the rows repeat the `frame_num` of the
+row before.
 
 ## What it cannot be used for
 
