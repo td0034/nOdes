@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "type": "meta",
+  "t": 1790256607.7293484,
+  "a": "07188c",
+  "b": "006db4",
+  "rotating": "b",
+  "fw": {
+   "07188c": "3.24",
+   "006db4": "3.24"
+  },
+  "dist_cm": 100.0,
+  "headings": [
+   2.0
+  ],
+  "secs": 20.0,
+  "dt": 0.1,
+  "note": "range check: both BROADSIDE same side at 100 cm, indoor floor (compare 141 at 50 cm, run 142039 heading 2)",
+  "batt": {
+   "07188c": 3.740000009536743,
+   "006db4": 3.9079999923706055
+  }
+ },
+ "results": [
+  {
+   "heading": 2.0,
+   "misses": 0,
+   "n": 200,
+   "ab": {
+    "n": 200,
+    "median": 112.0,
+    "p10": 107,
+    "p90": 114,
+    "clip255": 0
+   },
+   "ba": {
+    "n": 200,
+    "median": 112.0,
+    "p10": 109,
+    "p90": 114,
+    "clip255": 0
+   },
+   "sym": {
+    "n": 200,
+    "median": 111.0,
+    "p10": 107,
+    "p90": 112,
+    "clip255": 0
+   },
+   "rssi_a": {
+    "n": 200,
+    "median": -37.0,
+    "p10": -38,
+    "p90": -36,
+    "clip255": null
+   },
+   "rssi_b": {
+    "n": 200,
+    "median": -37.0,
+    "p10": -38,
+    "p90": -36,
+    "clip255": null
+   }
+  }
+ ],
+ "spread_units": {
+  "ab": 0.0,
+  "ba": 0.0,
+  "sym": 0.0,
+  "rssi_a": 0.0,
+  "rssi_b": 0.0
+ },
+ "spread_db": {
+  "ab": 0.0,
+  "ba": 0.0,
+  "sym": 0.0,
+  "rssi_a": 0.0,
+  "rssi_b": 0.0
+ },
+ "units_per_db": 2.55
+}

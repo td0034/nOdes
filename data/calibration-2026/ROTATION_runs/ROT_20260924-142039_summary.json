@@ -1,0 +1,121 @@
+{
+ "meta": {
+  "type": "meta",
+  "t": 1790256039.676137,
+  "a": "07188c",
+  "b": "006db4",
+  "rotating": "b",
+  "fw": {
+   "07188c": "3.24",
+   "006db4": "3.24"
+  },
+  "dist_cm": 50.0,
+  "headings": [
+   1.0
+  ],
+  "secs": 20.0,
+  "dt": 0.1,
+  "note": "placement checks, 50 cm, indoor floor. heading 1 = antennas FACING each other (both end-fire at partner); heading 2 = both BROADSIDE, antennas perpendicular to the line and to the same side",
+  "batt": {
+   "07188c": 3.6080000400543213,
+   "006db4": 3.8320000171661377
+  }
+ },
+ "results": [
+  {
+   "heading": 1.0,
+   "misses": 0,
+   "n": 200,
+   "ab": {
+    "n": 200,
+    "median": 158.0,
+    "p10": 155,
+    "p90": 160,
+    "clip255": 0
+   },
+   "ba": {
+    "n": 200,
+    "median": 158.0,
+    "p10": 158,
+    "p90": 160,
+    "clip255": 0
+   },
+   "sym": {
+    "n": 200,
+    "median": 157.0,
+    "p10": 156,
+    "p90": 158,
+    "clip255": 0
+   },
+   "rssi_a": {
+    "n": 200,
+    "median": -37.0,
+    "p10": -38,
+    "p90": -36,
+    "clip255": null
+   },
+   "rssi_b": {
+    "n": 200,
+    "median": -37.0,
+    "p10": -37,
+    "p90": -36,
+    "clip255": null
+   }
+  },
+  {
+   "heading": 2.0,
+   "misses": 0,
+   "n": 200,
+   "ab": {
+    "n": 200,
+    "median": 140.0,
+    "p10": 140,
+    "p90": 140,
+    "clip255": 0
+   },
+   "ba": {
+    "n": 200,
+    "median": 142.0,
+    "p10": 142,
+    "p90": 145,
+    "clip255": 0
+   },
+   "sym": {
+    "n": 200,
+    "median": 140.0,
+    "p10": 140,
+    "p90": 141,
+    "clip255": 0
+   },
+   "rssi_a": {
+    "n": 200,
+    "median": -39.0,
+    "p10": -39,
+    "p90": -39,
+    "clip255": null
+   },
+   "rssi_b": {
+    "n": 200,
+    "median": -44.0,
+    "p10": -44,
+    "p90": -43,
+    "clip255": null
+   }
+  }
+ ],
+ "spread_units": {
+  "ab": 18.0,
+  "ba": 16.0,
+  "sym": 17.0,
+  "rssi_a": 2.0,
+  "rssi_b": 7.0
+ },
+ "spread_db": {
+  "ab": 7.058823529411765,
+  "ba": 6.274509803921569,
+  "sym": 6.666666666666667,
+  "rssi_a": 2.0,
+  "rssi_b": 7.0
+ },
+ "units_per_db": 2.55
+}
