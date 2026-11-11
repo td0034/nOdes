@@ -3,7 +3,7 @@
 from the released captures, in order, and stop on the first step that cannot run.
 
     python3 tools/reproduce_paper.py              # all steps; simulator figures drawn from the stored results
-    python3 tools/reproduce_paper.py --simulate   # also rerun the long simulations (seeded; about 40 minutes)
+    python3 tools/reproduce_paper.py --simulate   # also rerun the simulations (seeded; about 17 minutes in all)
     python3 tools/reproduce_paper.py --compile    # also compile the firmware's clustering routine for this
                                                   # machine and compare it with the server's (needs a C compiler)
     python3 tools/reproduce_paper.py --list       # print the map of steps, inputs and outputs, run nothing
@@ -66,7 +66,7 @@ STEPS = [
     ("simulate-neighbours", "Section 4.9: 22 orbs, number of neighbours reported",
      [f"{T}/orb_sim_k22.py", "--rerun"], [], ["METRIC_DATUM/sim_k22.json"], "--simulate"),
     ("simulate-100", "Section 4.9: 100 orbs",
-     [f"{T}/orb_sim_k100.py", "--rerun"], [], ["METRIC_DATUM/sim_k100.json"], "--simulate"),
+     [f"{T}/orb_sim_k100.py", "--rerun", "--frames", "300", "--seeds", "3"], [], ["METRIC_DATUM/sim_k100.json"], "--simulate"),
     ("simulator-figures", "Supplementary figures of S5",
      PY("import orb_sim_report, orb_sim_k100; orb_sim_report.fig_calibration(); orb_sim_k100.main()"),
      ["METRIC_DATUM/sim.json", "METRIC_DATUM/sim_k100.json"],

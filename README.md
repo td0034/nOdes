@@ -77,7 +77,7 @@ and no figure is drawn with a placeholder. Other options:
 ```bash
 python3 tools/reproduce_paper.py --list            # every step, its script, inputs and outputs
 python3 tools/reproduce_paper.py --only scores     # one step
-python3 tools/reproduce_paper.py --simulate        # also rerun the long simulations (seeded; about 40 minutes)
+python3 tools/reproduce_paper.py --simulate        # also rerun the simulations (seeded; about 17 minutes in all)
 python3 tools/reproduce_paper.py --compile         # also compile the firmware's clustering routine for
                                                    # this machine and compare it with the server's
 ```
