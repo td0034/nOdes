@@ -35,9 +35,30 @@ input from the accelerometers. The article
 presents it only as a system recording of a carried fleet. The server has recorded the raw
 neighbour lists since 23 July 2026, and every other capture in this repository has them.
 
+## The list of intervals between label changes
+
+`label_change_intervals.csv` holds 2,817 rows with two columns:
+
+| Column | Meaning |
+|---|---|
+| `interval_s` | the time between two successive changes of one orb's cluster label, in seconds |
+| `orb_in_motion` | 1 if that orb's accelerometer had deviated more than 0.10 g from its baseline within the 1.2 s before the second change, otherwise 0 |
+
+It was derived from the server's per-orb log of the same day (125 minutes at 10 samples per
+second for 24 orbs, with each orb's label and accelerometer reading) by
+`tools/fastpath_check.py labels ... --write`. The per-orb log records the motion of each
+orb while a person held it and is not released. The list has no orb identity, no time of
+day and no accelerometer reading.
+
+The article uses the list for one check, that the server's motion fast-path was not acting
+on that day. With the fast-path off an orb's label can change at most once in 400 ms. With
+it on, a moving orb's label can change again after 150 ms. The shortest interval in the
+list is 0.4 s.
+
 ## Reproducing the numbers
 
 ```bash
 python3 tools/reproduce_paper.py --only per-orb-delivery    # the correlation and its bootstrap interval
 python3 tools/reproduce_paper.py --only article-figures     # the figure
+python3 tools/reproduce_paper.py --only fast-path-labels    # the summary of the interval list
 ```

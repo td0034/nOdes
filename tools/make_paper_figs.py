@@ -1756,10 +1756,8 @@ if __name__ == "__main__":
     for name, fn in ARTICLE_FIGS.items():
         fn()
     if "--all" in sys.argv:
-        # figures from earlier drafts, kept for the record; some inputs are not in the release
+        # figures from earlier drafts, which are not in the article. Not all of their inputs are in
+        # the release, and a missing input is an error here too.
         for fn in (fig_e2_v2, fig_e3, fig_e6_v2, fig_e4_v2, fig_sat_v2, fig_e1_v2, fig_e5_v2, fig_mds, fig_mds_embed, fig_e3_raster,
                    fig_endurance, fig_e7_walk, fig_timeline, fig_rigs, fig_selector_grid, fig_e2_e3_combined, fig_line_ruler):
-            try:
-                fn()
-            except FileNotFoundError as e:
-                print(f"  {fn.__name__}: skipped (missing input: {e.filename})")
+            fn()

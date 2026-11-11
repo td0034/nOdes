@@ -7,6 +7,13 @@ prints the same map from the code.
 
 Large captures are gzip-compressed. The scripts read `.gz` files directly.
 
+One file is an incomplete gzip stream: `E6_runs/raw/e6_20260908-122436_e2_concurrent.jsonl.gz`.
+The capture was interrupted on 8 September 2026, so the file has no gzip end marker, and
+`gzip -t` and `zcat` report an unexpected end of file after printing its contents. The
+original is the same. Every record before the end is complete (737,333 lines), and
+`tools/e6_handover.py`, `tools/make_paper_figs.py` and `tools/cluster_parity_host.py` read
+them all and print a note.
+
 ## The captures of 25 September 2026 (arena, 6 m by 6 m)
 
 | Rig in the article | Capture | Orbs | Firmware |
@@ -20,7 +27,7 @@ Large captures are gzip-compressed. The scripts read `.gz` files directly.
 | Graduated line, one end touching | `LINE_runs/raw/LINE23_20260925-154238.jsonl.gz` | 21 | 3.23 |
 | Anchor rig | `E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz` | 13 | 3.24 |
 
-The first eight rows are the eight group captures of Table 3. Each `topk_*.jsonl.meta.json`
+The first four rows hold the eight group captures of Table 3. Each `topk_*.jsonl.meta.json`
 describes its capture.
 
 Measured positions:
@@ -53,7 +60,8 @@ Measured positions:
 | `E1_runs/raw/E2_20260908-*.jsonl.gz` with `E6_runs/raw/e6_20260908-122436_e2_concurrent.jsonl.gz` | server capture and sniffer log of the same minutes, office spiral | agreement between the firmware's clustering and the server's, S7 |
 | `E7_runs/raw/e7_20260825-*`, `E7_runs/walks/` | office session of 25 August, firmware 3.23: seven orbs at measured positions, and one orb carried round three anchors | S8 |
 | `network_testing/captures/net_agg_*`, `net_orb_*`, `rate_knee_*` | frames sent and missed, for the fleet and for each orb, under three send-rate policies | Section 4.8, Figure 10, S6 |
-| `data/deployment-20260722/` | the recording of the 22 July session | S9 |
+| `data/deployment-20260722/` | the recording of the 22 July session, and the list of intervals between label changes on that day | S9; the fast-path check of Section 3.2 |
+| `ROTATION_runs/` | the heading test of 24 September 2026: two orbs on firmware 3.24, 0.5 m apart on a floor, one turned in steps of 45°, 20 s at each heading; `raw/` holds the samples and each `ROT_*_summary.json` the median at each heading and the spread (`spread_units`, `spread_db`). Runs `135314` and `141310` are the two full turns, `142039` two set placements and `143007` the same pair at 1 m. Recorded with `tools/rotation_test.py` | Section 3.7, S3 |
 
 Captures in `E1_runs/raw/`, `E7_runs/raw/` and `E6_runs/raw/` that the article does not use
 are included because the analysis scripts read whole directories.
@@ -67,6 +75,8 @@ are included because the analysis scripts read whole directories.
 | `METRIC_DATUM/method_table.json` | `tools/method_table.py` | every fixed cut, and k-means |
 | `METRIC_DATUM/t0_offsets.json` | `tools/t0_orb_offsets.py` | the per-orb calibration |
 | `METRIC_DATUM/sim.json`, `sim_k22.json`, `sim_k100.json` | `tools/orb_sim.py`, `orb_sim_k22.py`, `orb_sim_k100.py` | the simulator runs |
+| `METRIC_DATUM/sim_gain.json` | `tools/orb_sim_gain.py` | the simulated tight spiral at gains from 2.55 to 4, and at gain 2.55 with the floor at 187 (Section 4.9) |
+| `E1_runs/cluster_parity_host.json` | `tools/cluster_parity_host.py` | the firmware's clustering routine, compiled for a PC, against the server's on the same input (S7) |
 | `METRIC_DATUM/extra_v5.json` | `tools/paper_v5_numbers.py` | miss rate per orb, Jain index, and the correlation in the 22 July recording |
 | `E1_runs/E4_countsweep.json`, `E4_demand_collapse.json` | `tools/e4_plot.py`, `tools/e4_demand_collapse.py` | delivery against fleet size and against round-trip demand |
 | `E6_runs/E6_summary.json` | `tools/e6_handover.py analyse` | the handover, per sniffer log |

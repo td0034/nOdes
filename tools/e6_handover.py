@@ -46,11 +46,12 @@ def anchor_serials():
     broadcasting through a handover even though it never runs the standalone
     render. It would enter the reconstruction as a stationary phantom fleet
     member, inflating cluster sizes exactly the way the server's own metric
-    exclusion exists to prevent."""
-    try:
-        d = json.load(open(LAYOUT))
-    except (OSError, ValueError):
-        return set()
+    exclusion exists to prevent.
+
+    A missing or unreadable layout file is an error: without it the beacons
+    would be counted as fleet members and the results would change silently.
+    Pass --keep-beacons to analyse a capture without the list."""
+    d = json.load(open(LAYOUT))
     chans = d.get("channels") or d.get("speakers") or []
     return {c["anchor_serial"] for c in chans if c.get("anchor_serial")}
 WINDOW_S = 0.5          # frames are binned into windows this wide

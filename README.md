@@ -77,7 +77,9 @@ and no figure is drawn with a placeholder. Other options:
 ```bash
 python3 tools/reproduce_paper.py --list            # every step, its script, inputs and outputs
 python3 tools/reproduce_paper.py --only scores     # one step
-python3 tools/reproduce_paper.py --simulate        # also rerun the simulator (several hours)
+python3 tools/reproduce_paper.py --simulate        # also rerun the long simulations (seeded; about 40 minutes)
+python3 tools/reproduce_paper.py --compile         # also compile the firmware's clustering routine for
+                                                   # this machine and compare it with the server's
 ```
 
 Without `--simulate` the simulator figures are drawn from the stored simulator results
@@ -91,24 +93,29 @@ Paths in the input column are under `data/calibration-2026/` unless a longer pat
 
 | Article item | Step | Script | Input | Output |
 |---|---|---|---|---|
-| Table 3; numbers of Sections 4.1 to 4.5 | `scores` | `tools/metric_datum.py` | the eight group captures (`E1_runs/raw/topk_17903*.jsonl.gz`, `E1_runs/raw/E2A_20260925-14*.jsonl.gz`); the graduated line (`LINE_runs/raw/*.jsonl.gz`); the anchor rig (`E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz`); measured positions (`LINE_runs/placements_*.json`, `E7_runs/placements_arena_20260925-1158.json`, `E7_room_arena.json`) | `METRIC_DATUM/datum.json` |
+| Table 3; numbers of Sections 4.1 to 4.5 | `scores` | `tools/metric_datum.py` | the eight group captures (`E1_runs/raw/topk_17903*.jsonl.gz`, `E1_runs/raw/E2A_20260925-14*.jsonl.gz`); the graduated line (`LINE_runs/raw/*.jsonl.gz`); the anchor rig (`E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz`); measured positions (`LINE_runs/placements_*.json`, `E7_runs/placements_arena_20260925-1158.json`, `E7_room_arena.json`); for the link hold varied live on the office spiral, `E1_runs/raw/E3_20260908-124617.jsonl.gz` and `E1_runs/E2_ground_truth.json` | `METRIC_DATUM/datum.json` |
 | Table 4; table in S2 | `methods`, `fixed-cuts` | `tools/metric_datum_compare.py`, `tools/method_table.py` | the eight group captures | `METRIC_DATUM/compare.json`, `METRIC_DATUM/method_table.json` |
 | Tables 3 and 4 as printed | `tables` | `tools/paper_tables.py` | the three result files above | printed |
 | Table in S2 as printed | `table-s2` | `tools/s2_table.py` | the three result files above | printed |
 | Figures 4 to 8; figure in S3 | `rig-figures` | `tools/metric_datum_figs.py` | the captures and positions of `scores`; rig photographs in `photos/` | `METRIC_DATUM/figs/fig1_algorithm.png` (Fig. 4), `fig2_rigs.png` (Fig. 5), `fig3_proxy.png` (Fig. 6), `fig4_window.png` (Fig. 7), `fig5_params.png` (Fig. 8), `fig6_continuum.png` (S3) |
 | Per-orb calibration, Section 4.4 and S4 | `per-orb-offsets` | `tools/t0_orb_offsets.py` | the graduated line and anchor rig captures | `METRIC_DATUM/t0_offsets.json` |
-| Simulation, Section 4.9 and S5 | `simulate`, `simulate-gain`, `simulate-100` (with `--simulate`) | `tools/orb_sim.py`, `tools/orb_sim_k22.py`, `tools/orb_sim_k100.py` | the graduated line and anchor rig captures, for the fit of the radio model | `METRIC_DATUM/sim.json`, `sim_k22.json`, `sim_k100.json` |
+| Simulation, Section 4.9 and S5 | `simulate`, `simulate-neighbours`, `simulate-100` (with `--simulate`) | `tools/orb_sim.py`, `tools/orb_sim_k22.py`, `tools/orb_sim_k100.py` | the graduated line and anchor rig captures, for the fit of the radio model | `METRIC_DATUM/sim.json`, `sim_k22.json`, `sim_k100.json` |
+| Gain from 2.55 to 4 on the simulated tight spiral, Section 4.9 | `simulate-gain` (always runs; a few seconds) | `tools/orb_sim_gain.py` | the fitted radio model in `tools/orb_sim.py` | `METRIC_DATUM/sim_gain.json` |
 | Figures in S5 | `simulator-figures` | `tools/orb_sim_report.py`, `tools/orb_sim_k100.py` | `METRIC_DATUM/sim.json`, `sim_k100.json` | `METRIC_DATUM/figs/sim1_calibration.png`, `sim6_k100.png` |
 | Figure 10A and B; Section 4.8 and S6 | `delivery`, `delivery-demand` | `tools/e4_plot.py`, `tools/e4_demand_collapse.py` | `network_testing/captures/net_agg_*_e4_*.csv.gz`, `network_testing/captures/rate_knee_*.csv` | `E1_runs/E4_countsweep.json`, `E1_runs/E4_demand_collapse.json` |
 | Table in S6 (miss rate per orb, Jain index); correlation in S9 | `per-orb-delivery` | `tools/paper_v5_numbers.py` | `network_testing/captures/net_orb_*_e4_*.csv.gz`; `data/deployment-20260722/capture-20260722-135552.jsonl.gz` | `METRIC_DATUM/extra_v5.json` |
-| Handover, Section 4.7 and S7 | `handover` | `tools/e6_handover.py analyse` | `E6_runs/raw/e6_2026*.jsonl.gz`, `E6_runs/e6_marks_*.json` | `E6_runs/E6_summary.json` |
+| Handover, Section 4.7 and S7 | `handover` | `tools/e6_handover.py analyse` | `E6_runs/raw/e6_2026*.jsonl.gz`, `E6_runs/e6_marks_*.json`; the serial numbers of the anchor orbs in `sound/71surround/speaker_layout.json` | `E6_runs/E6_summary.json` |
+| The firmware's clustering routine against the server's on one input, S7 | `parity-host` (with `--compile`; needs a C compiler) | `tools/cluster_parity_host.py`, `tools/fw_cluster_host/fw_cluster.c` | `E6_runs/raw/e6_20260908-122436_e2_concurrent.jsonl.gz` | `E1_runs/cluster_parity_host.json` |
+| The fast-path checks, Section 3.2 and S9 | `fast-path-labels`, `fast-path-rest` | `tools/fastpath_check.py` | `data/deployment-20260722/label_change_intervals.csv`; `E7_runs/raw/e7_2026*.jsonl.gz` | printed |
 | Anchored localisation, S8 | `localisation`, `localisation-numbers` | `tools/e7_localisation.py analyse`, `tools/e7_numbers.py` | `E7_runs/raw/e7_2026*.jsonl.gz`, `E7_runs/walks/walk_20260825-1616_0718a0_prox.csv.gz`, `E7_room.json` | `E7_runs/E7_summary.json`, `E7_runs/E7_numbers.json` |
 | Figures 3, 9 and 10; figures in S7, S8 and S9 | `article-figures` | `tools/make_paper_figs.py` | the result files above; `E6_runs/raw/e6_20260908-130607_c0_to_c3.jsonl.gz` (Fig. 9); `E1_runs/raw/E2_20260908-*.jsonl.gz` and `E1_runs/E2_ground_truth.json` (parity, S7); `figs/photos/e7.jpg` and `figs/graphs/graph_e7.png` (S8); the 22 July recording (S9) | `figs/architecture.png` (Fig. 3), `E6_raster.png` (Fig. 9), `E4_combined.png` and `E4_fairness.png` (Fig. 10), `parity.png` (S7), `E7_polar.png` (S8), `F1_topology_churn.png` (S9) |
 
 Not computed: Figure 1 is a photograph and is not in this repository. Figure 2 is a
 screenshot of the server's display (`data/calibration-2026/figs/scene_threes.png`).
 Figure 3 is drawn by `fig_architecture` in `tools/make_paper_figs.py` from no data.
-Tables 1 and 2 are written by hand from the firmware and server source.
+Tables 1 and 2 are written by hand from the firmware and server source. The heading test
+of S3 has no analysis step: `tools/rotation_test.py` recorded it, and each
+`ROTATION_runs/ROT_*_summary.json` holds the median strength at each heading and the spread.
 
 ### Which firmware recorded which capture
 
@@ -159,10 +166,20 @@ lines that set the parameters of the article's Table 1.
 
 The motion fast-path shortens the link hold and the debounce of an orb whose accelerometer
 shows it moving. The code is in `decay_rssi_matrix` and `update_fleet_activity` in
-`server/src/multicast_sender.cpp`. It runs only when `fast_path_enable` is 1. That line has
-been 0 since 29 June 2026, which is before every capture in the article, so no result in
-the article uses it. The four values beside it are read by the code but have no effect
-while the switch is 0.
+`server/src/multicast_sender.cpp`. It runs only when `fast_path_enable` is 1. The fast-path
+was added on 29 June 2026 and switched off 29 minutes later, because in testing an orb that
+was nudged left its own group. The line has been 0 in every version of the settings file
+since then, and every capture in the article was made after that date, so no result in the
+article uses it. The four values beside it are read by the code but have no effect while
+the switch is 0.
+
+The server did not log the settings it ran with, so `tools/fastpath_check.py` tests the
+recordings instead. With the fast-path off an orb's label can change at most once in
+400 ms; with it on, a moving orb's label can change again after 150 ms. In the server's
+per-orb log of 22 July 2026 no orb changed its label twice within less than 400 ms
+(`data/deployment-20260722/label_change_intervals.csv`, 2,817 intervals). In the captures
+of orbs at rest that recorded the accelerometers, the largest deviation from the baseline
+is under 0.02 g, against the 0.10 g that triggers the fast-path.
 
 ### What the article found
 
@@ -203,11 +220,17 @@ Per orb (ESP32-S3, dual-core, two I2S peripherals):
 | SD (unused; driver removed) | SPI3 | MOSI GPIO13, MISO GPIO11, SCK GPIO12, CS GPIO14 |
 
 Exploded views of the orb and the charging station are in `docs/hardware/`. The parametric
-enclosure design will be added to this repository. The shell is sealed, which has
+enclosure design is in `tools/silicone_orb_designer/`. The shell is sealed, which has
 consequences for firmware updates (see *Safety-critical invariants*).
 
-Access point: the deployments use a Ruckus R500 with multicast-to-unicast conversion. Above
-about ten orbs, run the server with the adaptive send rate (see *What the article found*).
+Access point: a Ruckus R500 on the 2.4 GHz band (802.11g/n, 20 MHz, automatic channel
+selection among channels 1 to 11, minimum rate 24 Mbit/s, beacon interval 100 ms, DTIM 1).
+The article's supplementary Section S6 gives the settings as read from the access point on
+11 November 2026. The channel was not reserved and the channel in use on each capture day
+was not logged. Start the server with `--unicast`: it then sends a copy of each frame to
+every orb's own address and sends to the multicast address only on every tenth frame, so
+that a new orb can join. Every delivery capture of the article was made that way. Above
+about ten orbs, also use the adaptive send rate (see *What the article found*).
 
 **Network invariant:** the server must be `10.0.0.8`. The firmware hardcodes it.
 
@@ -273,6 +296,8 @@ cd server && mkdir -p build && cd build && cmake .. && make
 ./multicast_sender                 # 50 Hz, pinned to an isolated core under SCHED_FIFO
 ./multicast_sender --autorate      # adaptive send rate (recommended above about 10 orbs)
 ./multicast_sender --rate 20       # fixed rate
+./multicast_sender --unicast --autorate --armin 10   # as launched for the article's adaptive-rate captures:
+                                   # a unicast copy to each orb, adaptive rate between 10 and 50 Hz
 ```
 
 The server exports live state as JSON to `/tmp/orb_data`: the map from slot to serial, the
@@ -304,7 +329,10 @@ To repeat a measurement on your own fleet, the experiment drivers are
   proximity clustering from Wi-Fi signal strength against measured positions.* Submitted to
   Frontiers in Robotics and AI, Research Topic on human-swarm interaction.
 - *nOdes*, NIME 2026 (the instrument).
-- This repository: see `CITATION.cff`. Each release is archived at Zenodo with its own DOI.
+- This repository: see `CITATION.cff`. It is archived at Zenodo under the DOI
+  [10.5281/zenodo.22795411](https://doi.org/10.5281/zenodo.22795411), which covers every
+  release and resolves to the latest. Each release also has a DOI of its own, listed on
+  the Zenodo record. The article corresponds to release v1.1.0.
 - The Obstruction Manual (`docs/obstruction-manual/`) follows Merendino, Masu & Lepri,
   *The Obstruction Manual*, NIME 2026: it is deliberately incomplete.
 
@@ -316,7 +344,9 @@ Study protocols, ethics documents and participant materials; drafts of the artic
 of sessions; the photograph of Figure 1; the acoustic-ranging firmware line; vendor firmware
 for the access point; the planning notes of the development repository. The 22 July 2026
 recording holds fleet-level numbers only and no orb identity (see
-`data/deployment-20260722/README.md`). Ask the corresponding author if you have a research
+`data/deployment-20260722/README.md`). The server's per-orb log of that session records the
+motion of each orb while a person held it and is not released; the list of intervals
+between label changes derived from it is. Ask the corresponding author if you have a research
 need for anything left out.
 
 ---
