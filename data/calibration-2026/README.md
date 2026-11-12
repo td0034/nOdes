@@ -61,7 +61,7 @@ Measured positions:
 | `E7_runs/raw/e7_20260825-*`, `E7_runs/walks/` | office session of 25 August, firmware 3.23: seven orbs at measured positions, and one orb carried round three anchors | S8 |
 | `network_testing/captures/net_agg_*`, `net_orb_*`, `rate_knee_*` | frames sent and missed, for the fleet and for each orb, under three send-rate policies | Section 4.8, Figure 10, S6 |
 | `data/deployment-20260722/` | the recording of the 22 July session, and the list of intervals between label changes on that day | S9; the fast-path check of Section 3.2 |
-| `ROTATION_runs/` | the heading test of 24 September 2026: two orbs on firmware 3.24, 0.5 m apart on a floor, one turned in steps of 45°, 20 s at each heading; `raw/` holds the samples and each `ROT_*_summary.json` the median at each heading and the spread (`spread_units`, `spread_db`). Runs `135314` and `141310` are the two full turns, `142039` two set placements and `143007` the same pair at 1 m. Recorded with `tools/rotation_test.py` | Section 3.7, S3 |
+| `ROTATION_runs/` | the heading test of 24 September 2026: two orbs on firmware 3.24, 0.5 m apart on a floor, one turned in steps of 45°, 20 s at each heading; `raw/` holds the samples and each `ROT_*_summary.json` the median at each heading and the spread (`spread_units`, `spread_db`). Runs `135314` and `141310` are the two full turns, `142039` two set placements and `143007` the same pair at 1 m. Recorded with `tools/rotation_test.py`. The free-text note of each run is as recorded, except that the place is given as "indoor floor" | Section 3.7, S3 |
 
 Captures in `E1_runs/raw/`, `E7_runs/raw/` and `E6_runs/raw/` that the article does not use
 are included because the analysis scripts read whole directories.

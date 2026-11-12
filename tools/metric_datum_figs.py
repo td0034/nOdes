@@ -19,7 +19,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecol
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "xtick.major.width": 0.6,
                      "ytick.major.width": 0.6, "axes.spines.top": False, "axes.spines.right": False, "text.color": INK,
                      "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "figure.dpi": 200,
-                     "savefig.dpi": 200, "savefig.bbox": "tight", "savefig.facecolor": "white", "legend.frameon": False})
+                     "savefig.dpi": 320, "savefig.bbox": "tight", "savefig.facecolor": "white", "legend.frameon": False})
 MODEL = R["radio_model"]
 def to_m(T): return MODEL["d_break_m"] * 10 ** ((MODEL["a"] - T * 2.55 / 3) / (MODEL["b_near"] if T * 2.55 / 3 > MODEL["a"] else MODEL["b_far"]))
 def grid(ax, axis="y"): ax.grid(axis=axis, color=GRID, lw=0.6); ax.set_axisbelow(True)
