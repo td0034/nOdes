@@ -894,7 +894,7 @@ def fig_e6_raster(run="e6_20260908-130607_c0_to_c3.jsonl.gz"):
     # as built in the E2/E3 figure, and the caption points at it. Repeating the pair made this
     # figure taller than the thing it is about, which is the raster.
     # top margin holds the suptitle, then the phase spans, then the (A) letter above them
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.95, 2.20], hspace=0.28, top=0.82, bottom=0.10)
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.95, 1.6], hspace=0.28, top=0.82, bottom=0.10)
     ax = fig.add_subplot(gs[0]); axa = fig.add_subplot(gs[1], sharex=ax)
     # pad clears the phase spans drawn above the raster
     ax.tick_params(labelbottom=False)
@@ -930,26 +930,41 @@ def fig_e6_raster(run="e6_20260908-130607_c0_to_c3.jsonl.gz"):
                 clip_on=False)
     ax.axvline(last_heard, color=MUTED, lw=1, ls=":")
 
-    # --- agreement trace ---
-    import sys as _sys
-    _sys.path.insert(0, "tools")
-    from sat_ari_truth import ari as _ari
+    # --- the measured datum: is each window exactly the groups as built? ---
+    # Scored against the built groups (E2_ground_truth.json), as every other clustering
+    # result in the article is, rather than against the previous window: agreement between
+    # consecutive windows says the clustering is steady, not that it is right.
     labs = [as_dict(p) for _, p, _ in parts]
+    def _exact(lab):
+        if any(s not in lab for s in truth): return None          # an orb not heard this window
+        g = {}
+        for s in truth: g.setdefault(truth[s], set()).add(lab[s])
+        if any(len(v) > 1 for v in g.values()): return False
+        v = [next(iter(x)) for x in g.values()]
+        return len(set(v)) == len(v)
+    ex = [_exact(l) for l in labs]
+    # A trace, not a strip: the share of the last ROLL scored windows that were exactly the
+    # built groups, so the reader reads a level and sees it drop after the stop.
+    ROLL = 6                                                     # 3 s of half-second windows
+    sc = [(t, e) for t, e in zip(ts, ex) if e is not None]
     xs, ys = [], []
-    for i in range(len(labs) - 1):
-        xs.append(ts[i + 1]); ys.append(_ari(labs[i], labs[i + 1]))
-    axa.plot(xs, ys, "-", color=BLUE, lw=1.1)
+    for i in range(len(sc)):
+        seg = [e for t, e in sc[max(0, i - ROLL + 1):i + 1] if (t < t_stop) == (sc[i][0] < t_stop)]
+        xs.append(sc[i][0] + W); ys.append(100 * sum(seg) / len(seg))
+    pre_x = [(x, y) for x, y in zip(xs, ys) if x - W < t_stop]
+    post_x = [(x, y) for x, y in zip(xs, ys) if x - W >= t_stop]
+    for seg in (pre_x, post_x):
+        if seg: axa.plot(*zip(*seg), "-", color=BLUE, lw=1.2)
     axa.axvline(t_stop, color=INK, lw=1, ls=":")
-    # Mark the interval that ACTUALLY straddles the stop (ts[i] < t_stop <= ts[i+1]),
-    # not merely the nearest one -- the nearest is the last fully-pre-stop interval
-    # and still reads 1.00, which would misreport the handover as free.
-    gap_i = next(i for i in range(len(labs) - 1) if ts[i] < t_stop <= ts[i + 1])
-    axa.plot([xs[gap_i]], [ys[gap_i]], "o", color=VERM, ms=6, zorder=5)
-    # when does it come back? first interval at/after the gap reaching 0.98
-    rec = next((xs[i] for i in range(gap_i, len(xs)) if ys[i] >= 0.98), None)
-    if rec is not None:
-        axa.axvspan(t_stop, rec, color=VERM, alpha=0.10, lw=0)
-    axa.set_ylim(0, 1.05); axa.set_ylabel("agreement\n(ARI)", fontsize=8)
+    pre = [e for t, e in sc if t < t_stop]; post = [e for t, e in sc if t >= t_stop]
+    for x0, x1, seg in ((0, t_stop, pre), (t_stop, ts[-1] + W, post)):
+        if seg:
+            m = 100 * sum(seg) / len(seg)
+            axa.plot([x0, x1], [m, m], "--", color=VERM, lw=1)
+            axa.text(x0 + 0.03 * (x1 - x0) + (1.5 if x0 else 0), 8, f"mean {m:.0f}%", fontsize=8,
+                     color=VERM, ha="left", va="bottom")
+    axa.set_ylim(0, 105); axa.set_yticks([0, 50, 100])
+    axa.set_ylabel("matches actual\nphysical clusters (%)", fontsize=8)
     axa.tick_params(labelsize=8); axa.grid(alpha=0.25)
     for sp in ("top", "right"): axa.spines[sp].set_visible(False)
 
@@ -1628,12 +1643,15 @@ def fig_e4_combined():
     ax.set_title(_title("A", ""), loc="left")
     tidy(ax)
     ax = fig.add_subplot(gs[1])
-    style = {"count sweep, 20 Hz": (AMBER, "o"), "count sweep, 50 Hz (Jul)": (VERM, "s"),
-             "count sweep, 50 Hz (Sep)": ("#F9A98B", "s"), "rate sweep, 21 orbs": (BLUE, "^"),
-             "rate sweep, 8 orbs": (PURPLE, "D")}
-    for fam, pts in dc.items():
-        col, mk = style[fam]
-        ax.plot([q["rt_per_s"] for q in pts], [q["miss"] for q in pts], mk + "-", color=col, lw=1.4, ms=4, label=fam)
+    # The September repeat of the 50 Hz count sweep is left out of the figure (it agrees with July to
+    # within 0.006; supplementary Section S5); each family is named by what was varied, not by date.
+    style = {"count sweep, 20 Hz": (AMBER, "o", "fixed 20 Hz, 4 to 22 orbs"),
+             "count sweep, 50 Hz (Jul)": (VERM, "s", "fixed 50 Hz, 10 to 26 orbs"),
+             "rate sweep, 21 orbs": (BLUE, "^", "21 orbs, 20 to 50 Hz"),
+             "rate sweep, 8 orbs": (PURPLE, "D", "8 orbs, 20 to 50 Hz")}
+    for fam, (col, mk, lab) in style.items():
+        pts = dc[fam]
+        ax.plot([q["rt_per_s"] for q in pts], [q["miss"] for q in pts], mk + "-", color=col, lw=1.4, ms=4, label=lab)
     ax.axhline(0.10, ls=":", color=MUTED, lw=1)
     ax.text(60, 0.105, "10 % miss", va="bottom", ha="left", fontsize=8, color=MUTED)
     ax.set_xlabel("round-trip demand: orbs in play × send rate (round trips/s)")

@@ -1,0 +1,30 @@
+{
+ "floor": 200,
+ "window_s": 0.5,
+ "runs": {
+  "Office spiral": {
+   "capture": "e6_20260908-130607_c0_to_c3.jsonl.gz",
+   "orbs": 21,
+   "windows_before": 119,
+   "exact_pct_before": 91.6,
+   "windows_after": 46,
+   "exact_pct_after": 76.1
+  },
+  "Arena, wide spiral": {
+   "capture": "e6_20260925-145309_arena_wide_c0_to_c3.jsonl.gz",
+   "orbs": 21,
+   "windows_before": 119,
+   "exact_pct_before": 100.0,
+   "windows_after": 58,
+   "exact_pct_after": 98.3
+  },
+  "Arena, tight spiral": {
+   "capture": "e6_20260925-144142_arena_tight_c0_to_c3.jsonl.gz",
+   "orbs": 21,
+   "windows_before": 124,
+   "exact_pct_before": 21.0,
+   "windows_after": 59,
+   "exact_pct_after": 20.3
+  }
+ }
+}

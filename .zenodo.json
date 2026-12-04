@@ -1,7 +1,7 @@
 {
   "title": "nOdes, a human-hybrid swarm: platform, captures and scoring code",
   "upload_type": "software",
-  "description": "<p>nOdes is a swarm of 27 handheld orbs built for group music-making. Each orb measures the Wi-Fi signal strength of the orbs around it, the swarm groups nearby orbs into clusters, and each cluster is shown as a colour and a sound. The orbs do not move by themselves: the people who carry them arrange the swarm.</p><p>This deposit is a curated replication kit, not a mirror of the development repository. It holds the firmware as source and as the binaries the orbs ran, the server, the visualisers, the sound layer, the experiment drivers, the captures behind every number and figure of the article <em>nOdes, a human-hybrid swarm: characterising its proximity clustering from Wi-Fi signal strength against measured positions</em>, the scoring code, a simulator, and one script (<code>tools/reproduce_paper.py</code>) that regenerates every computed figure and table.</p><p>Code is released under the MIT licence; documentation, figures and captures under CC BY 4.0.</p>",
+  "description": "<p>nOdes is a swarm of 27 handheld orbs built for group music-making. Each orb measures the Wi-Fi signal strength of the orbs around it, the swarm groups nearby orbs into clusters, and each cluster is shown as a colour and a sound. The orbs do not move by themselves: the people who carry them arrange the swarm.</p><p>This deposit is a curated replication kit, not a mirror of the development repository. It holds the firmware as source and as the binaries the orbs ran, the server, the visualisers, the sound layer, the experiment drivers, the captures behind every number and figure of the article <em>nOdes: a human-hybrid swarm for building group experiences with light, sound and Wi-Fi proximity clustering</em>, the scoring code, a simulator, and one script (<code>tools/reproduce_paper.py</code>) that regenerates every computed figure and table.</p><p>Code is released under the MIT licence; documentation, figures and captures under CC BY 4.0.</p>",
   "creators": [
     {
       "name": "Didiot-Cook, Tom",
@@ -34,5 +34,5 @@
       "scheme": "url"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

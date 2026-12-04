@@ -142,14 +142,121 @@ def fig_window():
     ax.axvline(220, color=NEUTRAL, lw=0.8); ax.text(220.6, -0.85, "server floor 220", fontsize=7, color=INK2, va="bottom")
     ax.set_yticks(range(len(keys))); ax.set_yticklabels([names[k] for k in reversed(keys)]); ax.tick_params(axis="y", length=0, labelcolor=INK)
     ax.set_xlim(170, 275); ax.set_ylim(-0.9, len(keys) - 0.3); ax.set_xticks(range(170, 256, 10)); grid(ax, "x")
-    ax.set_xlabel("cut (pair strength)")
-    top = ax.secondary_xaxis("top"); top.set_xticks([180, 200, 220, 240]); top.set_xticklabels([f"{to_m(T):.2f} m" for T in (180, 200, 220, 240)])
-    top.set_xlabel("same cut as a distance on the fitted curve", color=INK2, fontsize=7.5); top.spines["top"].set_visible(False); top.tick_params(length=2)
+    ax.set_xlabel("threshold (pair strength)")
+    ax.set_title("Thresholds that return the built groups, and the thresholds the swarm chose", pad=14)
     h = [plt.Rectangle((0, 0), 1, 1, color=AQUA, alpha=0.2, lw=0), plt.Rectangle((0, 0), 1, 1, color=AQUA, alpha=0.55, lw=0),
          plt.Line2D([], [], marker="o", color=BLUE, mec="white", lw=1.2, ms=5), plt.Line2D([], [], marker="D", color=ORANGE, mec="white", lw=1.2, ms=5)]
-    ax.legend(h, ["cuts that return the reference clustering on a typical frame", "on every frame", "cut the server arrives at (mean, spread)", "cut the orb chooses (mean, spread)"],
+    ax.legend(h, ["thresholds that return the built groups on a typical frame", "on every frame", "threshold the server arrives at (mean, spread)", "threshold the orb chooses (mean, spread)"],
               loc="upper center", bbox_to_anchor=(0.42, -0.16), ncol=2, fontsize=7, handletextpad=0.4, columnspacing=1.2)
     fig.savefig(os.path.join(FIG, "fig4_window.png")); plt.close(fig)
+
+
+# ---------------------------------------------------------------- fig 4b: each grouped rig, its photo and its window
+def fig_window_rigs():
+    """One row per grouped rig: the layout to scale with the built groups, the photo, and that rig's
+    rows of the window figure (one bar per pass). Replaces fig4_window.png in the article."""
+    from matplotlib.gridspec import GridSpec
+    ROWS = [("e1_wide", "3 m square", "far.jpeg", "ABC"), ("spiral_wide", "Wide spiral", "1m radius spiral rig.jpeg", ""),
+            ("e1_near", "Close pairs", "near.jpeg", "ABC"), ("spiral_tight", "Tight spiral", "better spiral 0.5m radius.jpeg", "")]
+    fig = plt.figure(figsize=(7.1, 7.0))
+    gs = GridSpec(len(ROWS), 3, figure=fig, width_ratios=[1, 1.33, 2.6], hspace=0.38, wspace=0.08,
+                  left=0.01, right=0.89, top=0.91, bottom=0.12)
+    fig.suptitle("Grouped rigs: thresholds that return the built groups, and the thresholds chosen by the swarm",
+                 x=0.01, ha="left", fontsize=8.5, fontweight="bold")
+    wax = None
+    for row, (base, title, photo, passes) in enumerate(ROWS):
+        keys = [f"{base}_{q}" for q in passes] if passes else [base]
+        e0 = R["rigs"][keys[0]]
+        # -- layout to scale (as fig_rigs)
+        ax = fig.add_subplot(gs[row, 0]); pos = e0["pos"]; lab = e0["true_distance"]["labels"]
+        xs = [q[0] for q in pos.values()]; ys = [q[1] for q in pos.values()]
+        span = max(max(xs) - min(xs), max(ys) - min(ys), 0.6); cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+        groups = {}
+        for sv, g in lab.items(): groups.setdefault(g, []).append(pos[sv])
+        for pts in groups.values():
+            if len(pts) < 2: continue
+            gx, gy = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
+            rad = max(math.dist((gx, gy), q) for q in pts) + ORB_D * 0.9 + span * 0.012
+            ax.add_patch(Circle((gx, gy), rad, fc=BLUE, ec="none", alpha=0.13))
+        for (x, y) in pos.values(): ax.add_patch(Circle((x, y), max(ORB_D / 2, span * 0.011), fc=INK, ec="white", lw=0.3))
+        pad = span * 0.14; ax.set_xlim(cx - span / 2 - pad, cx + span / 2 + pad); ax.set_ylim(cy - span / 2 - pad, cy + span / 2 + pad)
+        ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values(): sp.set_visible(True); sp.set_color(GRID)
+        bar = 1.0 if span > 2.5 else 0.5; x0, y0 = cx - span / 2 - pad * 0.6, cy - span / 2 - pad * 0.55
+        ax.plot([x0, x0 + bar], [y0, y0], color=INK, lw=1.2, solid_capstyle="butt")
+        ax.text(x0 + bar + span * 0.03, y0, f"{bar:g} m", ha="left", va="center", fontsize=6.5, color=INK2)
+        ax.set_title(f"{title} ({len(pos)} orbs)", fontsize=8)
+        # -- photo, centre-cropped to 4:3
+        pax = fig.add_subplot(gs[row, 1]); im = plt.imread(os.path.join(D, "photos", photo)); h, w = im.shape[:2]
+        if w / h > 4 / 3:
+            cw = int(h * 4 / 3); im = im[:, (w - cw) // 2:(w - cw) // 2 + cw]
+        else:
+            ch = int(w * 3 / 4); im = im[(h - ch) // 2:(h - ch) // 2 + ch]
+        pax.imshow(im); pax.set_xticks([]); pax.set_yticks([])
+        for sp in pax.spines.values(): sp.set_visible(False)
+        # -- the window rows for this rig (as fig_window)
+        wax = fig.add_subplot(gs[row, 2], sharex=wax)
+        for i, k in enumerate(keys):
+            e = R["rigs"][k]; wd = e["window"]["deployed_gain"]; y = (len(keys) - 1 - i) if passes else 1
+            wax.barh(y, wd["within_min"] - wd["between_max"], left=wd["between_max"], height=0.55, color=AQUA, alpha=0.2, lw=0)
+            wax.barh(y, wd["all_frames_hi"] - wd["all_frames_lo"], left=wd["all_frames_lo"], height=0.55, color=AQUA, alpha=0.4, lw=0)
+            for cfg, col, mk, dy in (("deployed", BLUE, "o", 0.14), ("orb_standalone", ORANGE, "D", -0.14)):
+                c = e[cfg]
+                wax.errorbar(c["cut"], y + dy, xerr=c["cut_sd"], fmt=mk, ms=4, color=col, mec="white", mew=0.6, elinewidth=1.0, capsize=0)
+            wax.text(1.01, y, f"{e.get('live_labels', e['deployed'])['exact_pct']:.0f}%", transform=wax.get_yaxis_transform(), fontsize=6.5, va="center", color=INK)
+            wax.text(1.12, y, f"{e['orb_standalone']['exact_pct']:.0f}%", transform=wax.get_yaxis_transform(), fontsize=6.5, va="center", color=INK)
+        if row == 0:
+            wax.text(1.01, 1.04, "server", transform=wax.transAxes, fontsize=6.5, color=INK2, va="bottom")
+            wax.text(1.12, 1.04, "orb", transform=wax.transAxes, fontsize=6.5, color=INK2, va="bottom")
+            wax.text(1.01, 1.2, "correct frames", transform=wax.transAxes, fontsize=6.5, color=INK2, va="bottom", ha="left")
+        wax.axvline(220, color=NEUTRAL, lw=0.8)
+        for i, q in enumerate(passes): wax.text(171, len(keys) - 1 - i, f"pass {q}", fontsize=6.5, color=INK2, va="center")
+        wax.set_yticks([]); wax.set_ylim(-0.6, 2.6)
+        wax.set_xlim(170, 255); grid(wax, "x")
+        if row < len(ROWS) - 1: plt.setp(wax.get_xticklabels(), visible=False)
+    wax.set_xlabel("threshold (pair strength)"); wax.text(220.6, -0.55, "server floor 220", fontsize=6.5, color=INK2, va="bottom")
+    hd = [plt.Rectangle((0, 0), 1, 1, color=AQUA, alpha=0.2, lw=0), plt.Rectangle((0, 0), 1, 1, color=AQUA, alpha=0.55, lw=0),
+          plt.Line2D([], [], marker="o", color=BLUE, mec="white", lw=1.0, ms=4), plt.Line2D([], [], marker="D", color=ORANGE, mec="white", lw=1.0, ms=4)]
+    fig.legend(hd, ["thresholds that return the built groups on a typical frame", "on every frame",
+                    "threshold the server arrives at (mean, spread)", "threshold the orb chooses (mean, spread)"],
+               loc="lower center", ncol=2, fontsize=7, bbox_to_anchor=(0.5, 0.0), handletextpad=0.4, columnspacing=1.2)
+    fig.savefig(os.path.join(FIG, "fig4b_window_rigs.png")); plt.close(fig)
+
+
+# ---------------------------------------------------------------- the gap rule on one frame of two rigs
+def fig_gap_rule():
+    """The clusterer's threshold rule (middle of the biggest jump in the stronger half of the sorted
+    pair strengths) on the middle frame of the 3 m square (it works) and the tight spiral (it falls
+    just short of the window). Article Fig. 4."""
+    RG = {r["key"]: r for r in rigs()}
+    WITH, BETW = "pair in the same group", "pair in different groups"
+
+    def panel(ax, key, title):
+        r = RG[key]; _, fs = r["loader"](r["cap"]); f = fs[len(fs) // 2]
+        cl = symmetrise(f["orbs"], f["directed"], k=10); vv = sorted(cl.items(), key=lambda kv: kv[1])
+        v = [c for _, c in vv]; same = [r["intended"][a] == r["intended"][b] for (a, b), _ in vv]; n = len(v); mid = n // 2
+        big, ib = max((v[i] - v[i - 1], i) for i in range(mid + 1, n)); th = (v[ib] + v[ib - 1]) / 2
+        w = R["rigs"][key]["window"]["deployed_gain"]
+        ax.axhspan(w["all_frames_lo"], w["all_frames_hi"], color=AQUA, alpha=0.18, lw=0)
+        ax.scatter([i for i, q in enumerate(same) if not q], [x for x, q in zip(v, same) if not q], s=9, color=ORANGE, lw=0, label=BETW)
+        ax.scatter([i for i, q in enumerate(same) if q], [x for x, q in zip(v, same) if q], s=9, color=BLUE, lw=0, label=WITH)
+        ax.axhline(th, color=INK, lw=1.0)
+        ax.annotate("", xy=(ib - 0.5, v[ib]), xytext=(ib - 0.5, v[ib - 1]), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.0, shrinkA=0, shrinkB=0))
+        ax.text(2, th - 2, f"biggest jump: {big:.0f} units,\nthreshold {th:.0f}", fontsize=7, va="top", color=INK)
+        ax.text(2, (w["all_frames_lo"] + w["all_frames_hi"]) / 2, "thresholds that return\nthe built groups", fontsize=7, color="#0e7a55", va="center")
+        ax.set_title(title, fontsize=8); ax.set_xlabel("pairs, sorted weakest to strongest"); grid(ax); ax.set_xlim(-2, n + 1)
+        return v, same
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.1, 3.1), sharey=True)
+    panel(a1, "e1_wide_A", "3 m square: a clean jump, the rule works")
+    v, same = panel(a2, "spiral_tight", "Tight spiral: no clean jump, the rule falls short")
+    iB = max(i for i, q in enumerate(same) if not q)          # strongest between-group pair: the lone centre orb
+    a2.scatter([iB], [v[iB]], s=70, facecolors="none", edgecolors=INK, lw=0.9, zorder=5)
+    a2.annotate("the lone centre orb and\nits nearest group: above\nthe threshold, so they\nmerge into one cluster", xy=(iB + 0.8, v[iB] - 1.2),
+                xytext=(iB + 3, 196), fontsize=7, color=INK, ha="left", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.7))
+    a1.set_ylabel("pair strength"); a1.set_ylim(125, 262)
+    fig.legend(*a1.get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, -0.04), handletextpad=0.2)
+    fig.tight_layout(w_pad=1.0, rect=(0, 0.06, 1, 1)); fig.savefig(os.path.join(FIG, "fig_gap_rule.png")); plt.close(fig)
 
 
 # ---------------------------------------------------------------- fig 5: every parameter, on every clump rig
@@ -229,5 +336,5 @@ def extras():
 
 
 if __name__ == "__main__":
-    fig_algorithm(); fig_rigs(); fig_proxy(); fig_window(); fig_params(); fig_continuum(); extras()
+    fig_algorithm(); fig_rigs(); fig_proxy(); fig_window(); fig_window_rigs(); fig_gap_rule(); fig_params(); fig_continuum(); extras()
     print("figures in", FIG)

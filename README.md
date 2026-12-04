@@ -30,7 +30,7 @@ tools/                      scoring code, simulator, figure scripts, experiment 
   requirements.txt            the three Python packages the scripts need, pinned
 data/calibration-2026/      captures, measured positions, results and figures of the article
 data/deployment-20260722/   the recording of the 22 July 2026 session
-network_testing/captures/   delivery measurements behind Figure 10
+network_testing/captures/   delivery measurements behind Figure 5
 touchdesigner/              audio-visual bridge scripts
 docs/                       setup and session runbooks, firmware history, hardware figures
 ```
@@ -43,7 +43,7 @@ Each orb is an ESP32-S3 in a sealed 70 mm shell with 12 LEDs, an accelerometer, 
 loudspeaker, a microphone and a battery. There is no USB access once an orb is built, so
 every update is over the air. Each orb broadcasts over ESP-NOW and records the RSSI of the
 broadcasts it hears. It converts each RSSI to a one-byte reported strength and keeps a list
-of its strongest neighbours. Single-linkage clustering at a cut chosen on every frame turns
+of its strongest neighbours. Single-linkage clustering at a threshold chosen on every frame turns
 those lists into clusters. The same clustering procedure runs in two regimes. In the
 centralised regime a Linux server sends a frame 50 times a second through an access point,
 each orb replies with its neighbour list, and the server clusters, drives light and sound,
@@ -58,10 +58,12 @@ Architecture diagram: `docs/hardware/SystemDiagram_nOdes.drawio.pdf`.
 
 ## Reproducing the article
 
-The article is *nOdes, a human-hybrid swarm: characterising its proximity clustering from
-Wi-Fi signal strength against measured positions* (submitted to Frontiers in Robotics and
-AI). Every computed figure, table and number in it can be regenerated from the files in
-this repository.
+The article is *nOdes: a human-hybrid swarm for building group experiences with light,
+sound and Wi-Fi proximity clustering* (revised for Frontiers in Robotics and AI; release
+v1.2.0). The first submission, under the title *nOdes, a human-hybrid swarm: characterising
+its proximity clustering from Wi-Fi signal strength against measured positions*, corresponds
+to release v1.0.0. Every computed figure, table and number of the revised article can be
+regenerated from the files in this repository.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
@@ -77,14 +79,15 @@ and no figure is drawn with a placeholder. Other options:
 ```bash
 python3 tools/reproduce_paper.py --list            # every step, its script, inputs and outputs
 python3 tools/reproduce_paper.py --only scores     # one step
-python3 tools/reproduce_paper.py --simulate        # also rerun the simulations (seeded; about 17 minutes in all)
+python3 tools/reproduce_paper.py --simulate        # also run the simulator of the first submission (seeded; about 17 minutes)
 python3 tools/reproduce_paper.py --compile         # also compile the firmware's clustering routine for
                                                    # this machine and compare it with the server's
 ```
 
-Without `--simulate` the simulator figures are drawn from the stored simulator results
-(`data/calibration-2026/METRIC_DATUM/sim*.json`). Every other result is recomputed from the
-captures. On a clean clone the recomputed result files are identical to the ones committed
+The simulator belonged to the first submission and is not part of the revised article. Its
+steps run only with `--simulate`; its stored results are in
+`data/calibration-2026/METRIC_DATUM/sim*.json`. Every result of the revised article is
+recomputed from the captures. On a clean clone the recomputed result files are identical to the ones committed
 here, apart from the timestamp fields.
 
 ### Figure and table map
@@ -93,27 +96,25 @@ Paths in the input column are under `data/calibration-2026/` unless a longer pat
 
 | Article item | Step | Script | Input | Output |
 |---|---|---|---|---|
-| Table 3; numbers of Sections 4.1 to 4.5 | `scores` | `tools/metric_datum.py` | the eight group captures (`E1_runs/raw/topk_17903*.jsonl.gz`, `E1_runs/raw/E2A_20260925-14*.jsonl.gz`); the graduated line (`LINE_runs/raw/*.jsonl.gz`); the anchor rig (`E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz`); measured positions (`LINE_runs/placements_*.json`, `E7_runs/placements_arena_20260925-1158.json`, `E7_room_arena.json`); for the link hold varied live on the office spiral, `E1_runs/raw/E3_20260908-124617.jsonl.gz` and `E1_runs/E2_ground_truth.json` | `METRIC_DATUM/datum.json` |
-| Table 4; table in S2 | `methods`, `fixed-cuts` | `tools/metric_datum_compare.py`, `tools/method_table.py` | the eight group captures | `METRIC_DATUM/compare.json`, `METRIC_DATUM/method_table.json` |
-| Tables 3 and 4 as printed | `tables` | `tools/paper_tables.py` | the three result files above | printed |
-| Table in S2 as printed | `table-s2` | `tools/s2_table.py` | the three result files above | printed |
-| Figures 4 to 8; figure in S3 | `rig-figures` | `tools/metric_datum_figs.py` | the captures and positions of `scores`; rig photographs in `photos/` | `METRIC_DATUM/figs/fig1_algorithm.png` (Fig. 4), `fig2_rigs.png` (Fig. 5), `fig3_proxy.png` (Fig. 6), `fig4_window.png` (Fig. 7), `fig5_params.png` (Fig. 8), `fig6_continuum.png` (S3) |
-| Per-orb calibration, Section 4.4 and S4 | `per-orb-offsets` | `tools/t0_orb_offsets.py` | the graduated line and anchor rig captures | `METRIC_DATUM/t0_offsets.json` |
-| Simulation, Section 4.9 and S5 | `simulate`, `simulate-neighbours`, `simulate-100` (with `--simulate`) | `tools/orb_sim.py`, `tools/orb_sim_k22.py`, `tools/orb_sim_k100.py` | the graduated line and anchor rig captures, for the fit of the radio model | `METRIC_DATUM/sim.json`, `sim_k22.json`, `sim_k100.json` |
-| Gain from 2.55 to 4 on the simulated tight spiral, Section 4.9 | `simulate-gain` (always runs; a few seconds) | `tools/orb_sim_gain.py` | the fitted radio model in `tools/orb_sim.py` | `METRIC_DATUM/sim_gain.json` |
-| Figures in S5 | `simulator-figures` | `tools/orb_sim_report.py`, `tools/orb_sim_k100.py` | `METRIC_DATUM/sim.json`, `sim_k100.json` | `METRIC_DATUM/figs/sim1_calibration.png`, `sim6_k100.png` |
-| Figure 10A and B; Section 4.8 and S6 | `delivery`, `delivery-demand` | `tools/e4_plot.py`, `tools/e4_demand_collapse.py` | `network_testing/captures/net_agg_*_e4_*.csv.gz`, `network_testing/captures/rate_knee_*.csv` | `E1_runs/E4_countsweep.json`, `E1_runs/E4_demand_collapse.json` |
-| Table in S6 (miss rate per orb, Jain index); correlation in S9 | `per-orb-delivery` | `tools/paper_v5_numbers.py` | `network_testing/captures/net_orb_*_e4_*.csv.gz`; `data/deployment-20260722/capture-20260722-135552.jsonl.gz` | `METRIC_DATUM/extra_v5.json` |
-| Handover, Section 4.7 and S7 | `handover` | `tools/e6_handover.py analyse` | `E6_runs/raw/e6_2026*.jsonl.gz`, `E6_runs/e6_marks_*.json`; the serial numbers of the anchor orbs in `sound/71surround/speaker_layout.json` | `E6_runs/E6_summary.json` |
-| The firmware's clustering routine against the server's on one input, S7 | `parity-host` (with `--compile`; needs a C compiler) | `tools/cluster_parity_host.py`, `tools/fw_cluster_host/fw_cluster.c` | `E6_runs/raw/e6_20260908-122436_e2_concurrent.jsonl.gz` | `E1_runs/cluster_parity_host.json` |
-| The fast-path checks, Section 3.2 and S9 | `fast-path-labels`, `fast-path-rest` | `tools/fastpath_check.py` | `data/deployment-20260722/label_change_intervals.csv`; `E7_runs/raw/e7_2026*.jsonl.gz` | printed |
-| Anchored localisation, S8 | `localisation`, `localisation-numbers` | `tools/e7_localisation.py analyse`, `tools/e7_numbers.py` | `E7_runs/raw/e7_2026*.jsonl.gz`, `E7_runs/walks/walk_20260825-1616_0718a0_prox.csv.gz`, `E7_room.json` | `E7_runs/E7_summary.json`, `E7_runs/E7_numbers.json` |
-| Figures 3, 9 and 10; figures in S7, S8 and S9 | `article-figures` | `tools/make_paper_figs.py` | the result files above; `E6_runs/raw/e6_20260908-130607_c0_to_c3.jsonl.gz` (Fig. 9); `E1_runs/raw/E2_20260908-*.jsonl.gz` and `E1_runs/E2_ground_truth.json` (parity, S7); `figs/photos/e7.jpg` and `figs/graphs/graph_e7.png` (S8); the 22 July recording (S9) | `figs/architecture.png` (Fig. 3), `E6_raster.png` (Fig. 9), `E4_combined.png` and `E4_fairness.png` (Fig. 10), `parity.png` (S7), `E7_polar.png` (S8), `F1_topology_churn.png` (S9) |
+| Section 6 (every number on the rigs); built groups of the arena spirals used for Fig. 3B | `scores` | `tools/metric_datum.py` | the eight group captures (`E1_runs/raw/topk_17903*.jsonl.gz`, `E1_runs/raw/E2A_20260925-14*.jsonl.gz`); the graduated line (`LINE_runs/raw/*.jsonl.gz`); the anchor rig (`E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz`); measured positions (`LINE_runs/placements_*.json`, `E7_runs/placements_arena_20260925-1158.json`, `E7_room_arena.json`); for the link hold varied live on the office spiral, `E1_runs/raw/E3_20260908-124617.jsonl.gz` and `E1_runs/E2_ground_truth.json` | `METRIC_DATUM/datum.json` |
+| Section 6.2 (fixed thresholds); table in S2 | `methods`, `fixed-cuts`, `tables`, `table-s2` | `tools/metric_datum_compare.py`, `tools/method_table.py`, `tools/paper_tables.py`, `tools/s2_table.py` | the eight group captures | `METRIC_DATUM/compare.json`, `METRIC_DATUM/method_table.json`; tables printed |
+| Figures 4, 6 and 7; figure in S3 | `rig-figures` | `tools/metric_datum_figs.py` | the captures and positions of `scores`; rig photographs in `photos/` | `METRIC_DATUM/figs/fig_gap_rule.png` (Fig. 4), `fig3_proxy.png` (Fig. 6), `fig4b_window_rigs.png` (Fig. 7), `fig6_continuum.png` (S3) |
+| Per-orb calibration, S4 | `per-orb-offsets` | `tools/t0_orb_offsets.py` | the graduated line and anchor rig captures | `METRIC_DATUM/t0_offsets.json` |
+| Figure 5; Section 5.3 and S5 | `delivery`, `delivery-demand` | `tools/e4_plot.py`, `tools/e4_demand_collapse.py` | `network_testing/captures/net_agg_*_e4_*.csv.gz`, `network_testing/captures/rate_knee_*.csv` | `E1_runs/E4_countsweep.json`, `E1_runs/E4_demand_collapse.json` |
+| The worst orb under each policy, Section 5.3; table in S5 | `per-orb-delivery` | `tools/paper_v5_numbers.py` | `network_testing/captures/net_orb_*_e4_*.csv.gz`; `data/deployment-20260722/capture-20260722-135552.jsonl.gz` | `METRIC_DATUM/extra_v5.json` |
+| Handover latency, Section 3.2 and S6 | `handover` | `tools/e6_handover.py analyse` | `E6_runs/raw/e6_2026*.jsonl.gz`, `E6_runs/e6_marks_*.json`; the serial numbers of the anchor orbs in `sound/71surround/speaker_layout.json` | `E6_runs/E6_summary.json` |
+| Handover against the groups as built, Section 3.2, Fig. 3B and S6 | `handover-groups` | `tools/e6_built_groups.py` | `E6_runs/raw/e6_2026*.jsonl.gz`; built groups in `E1_runs/E2_ground_truth.json` (office) and `METRIC_DATUM/datum.json` (arena) | `E6_runs/E6_built_groups.json` |
+| The firmware's clustering routine against the server's, Section 5.4 and S6 | `parity-host` (with `--compile`; needs a C compiler) | `tools/cluster_parity_host.py`, `tools/fw_cluster_host/fw_cluster.c` | `E6_runs/raw/e6_20260908-122436_e2_concurrent.jsonl.gz` | `E1_runs/cluster_parity_host.json` |
+| Anchored localisation, Section 6.3 and S7 | `localisation`, `localisation-numbers` | `tools/e7_localisation.py analyse`, `tools/e7_numbers.py` | `E7_runs/raw/e7_2026*.jsonl.gz`, `E7_runs/walks/walk_20260825-1616_0718a0_prox.csv.gz`, `E7_room.json` | `E7_runs/E7_summary.json`, `E7_runs/E7_numbers.json` |
+| Figures 2, 3 and 5; figure in S7 | `article-figures` | `tools/make_paper_figs.py` | the result files above; `E6_runs/raw/e6_20260908-130607_c0_to_c3.jsonl.gz` and `E1_runs/E2_ground_truth.json` (Fig. 3); `figs/photos/e7.jpg` and `figs/graphs/graph_e7.png` (S7) | `figs/architecture.png` (Fig. 2), `E6_raster.png` (Fig. 3), `E4_combined.png` (Fig. 5), `E7_polar.png` (S7); it also redraws figures of the first submission (`E4_fairness.png`, `parity.png`, `F1_topology_churn.png`) |
+| The motion fast-path was off for every result | `fast-path-labels`, `fast-path-rest` | `tools/fastpath_check.py` | `data/deployment-20260722/label_change_intervals.csv`; `E7_runs/raw/e7_2026*.jsonl.gz` | printed |
+| Simulator of the first submission | `simulate`, `simulate-gain`, `simulate-neighbours`, `simulate-100`, `simulator-figures` (with `--simulate`) | `tools/orb_sim*.py` | the graduated line and anchor rig captures | `METRIC_DATUM/sim*.json`, `METRIC_DATUM/figs/sim*.png` |
 
-Not computed: Figure 1 is a photograph and is not in this repository. Figure 2 is a
-screenshot of the server's display (`data/calibration-2026/figs/scene_threes.png`).
-Figure 3 is drawn by `fig_architecture` in `tools/make_paper_figs.py` from no data.
-Tables 1 and 2 are written by hand from the firmware and server source. The heading test
+Not computed: Figure 1 is a photograph and is not in this repository. Figure 8 is a frame
+of the server's display (`data/calibration-2026/figs/scene_threes.png`), rendered by
+`tools/render_prompt_scene.py`. Figure 2 is drawn by `fig_architecture` in
+`tools/make_paper_figs.py` from no data. Tables 1 to 3 are written by hand from the firmware
+and server source and from the results above. The heading test
 of S3 has no analysis step: `tools/rotation_test.py` recorded it, and each
 `ROTATION_runs/ROT_*_summary.json` holds the median strength at each heading and the spread.
 
@@ -133,6 +134,7 @@ files use these names.
 |---|---|
 | `closeness`, `strength`, `w` | reported strength, pair strength |
 | `clump` | group (a set of orbs built touching) |
+| `cut`, `thr`, `thresh` | threshold |
 | `datum`, `true_distance` | reference clustering, from measured positions |
 | `partition` | clustering |
 | `deployed` | server front-end, run offline on the capture |
@@ -148,7 +150,7 @@ files use these names.
 | `autorate` | adaptive send rate |
 | `ad-hoc`, `standalone` | decentralised regime |
 | `infrastructure`, `central plane` | centralised regime |
-| E1 to E7 | the experiment series: E1 neighbour-list length, E2 and E2A cut sweeps, E3 link hold and debounce, E4 delivery, E5 coverage, E6 handover, E7 anchored localisation |
+| E1 to E7 | the experiment series: E1 neighbour-list length, E2 and E2A threshold sweeps, E3 link hold and debounce, E4 delivery, E5 coverage, E6 handover, E7 anchored localisation |
 
 ### Server settings in force for the captures
 
@@ -159,7 +161,7 @@ lines that set the parameters of the article's Table 1.
 |---|---|
 | `GLOBAL,rssi_decay_tau,6.0` | link hold, 6 s |
 | `GLOBAL,cluster_min_thresh,220` | floor, 220 |
-| `GLOBAL,thresh_ema_tau,-1` | cut smoothing; a negative value selects 0.9 of the previous cut plus 0.1 of the new |
+| `GLOBAL,thresh_ema_tau,-1` | threshold smoothing; a negative value selects 0.9 of the previous threshold plus 0.1 of the new |
 | `GLOBAL,cluster_switch_ms,400` | debounce, 400 ms |
 | `GLOBAL,fast_path_enable,0` | motion fast-path, switched off |
 | `GLOBAL,fast_move_g`, `fast_window_ms`, `fast_decay_tau`, `cluster_switch_ms_fast` | the values the fast-path would use if it were switched on |
@@ -185,21 +187,25 @@ is under 0.02 g, against the 0.10 g that triggers the fast-path.
 
 - RSSI orders two pairs of orbs by distance reliably only when the shorter distance is
   below 0.56 m and the longer is about three times the shorter.
-- On the eight captures of separated groups a correct cut existed on every frame. The
-  errors came from choosing the cut.
+- On the eight captures of separated groups a correct threshold existed on every frame.
+  The errors came from choosing the threshold.
 - The live server recovered the built groups on at least 95 % of frames in 7 of the 8
-  captures. A fixed cut of 220 did the same in 7 of 8. No fixed cut did so in all 8. A
-  selector that reads the single-linkage tree, tested offline, did so in 7 of 8 and failed
-  on a different capture.
+  captures. A fixed threshold of 220 did the same in 7 of 8. No fixed threshold did so in
+  all 8. The rule that places the threshold at the biggest jump in the sorted pair strengths
+  fails where there is no clear jump: on the tight spiral, with groups about half a metre
+  apart. A selector that reads the single-linkage tree, tested offline, did so in 7 of 8
+  and failed on a different capture.
 - No other parameter improved the result. That includes a per-orb calibration of the radios.
-- The deployed cut corresponds to 0.16 m. The orbs of a group must touch or nearly touch.
+- The deployed threshold corresponds to 0.16 m. The orbs of a group must touch or nearly touch.
   No capture with orbs held in hands has been made, so the results describe groups of orbs
   and do not establish that the system detects groups of people.
 - At a fixed 50 Hz with 25 orbs the average orb missed 83 % of the server's frames. With
   the adaptive send rate and 26 orbs the worst orb missed 7 %. The mean miss rate depends
   on the number of orbs multiplied by the send rate.
 - When the server stops, the orbs resume clustering on their own in about one second,
-  measured with the fleet at rest. A fleet at rest with no server sleeps after 30 s.
+  measured with the fleet at rest. On the office rig of 21 orbs in six groups the clustering
+  matched the groups as built in 92 % of half-second windows before the stop and 76 %
+  after. A fleet at rest with no server sleeps after 30 s.
 - Three anchors at known positions do not give position: the mean error was 1.24 m against
   1.41 m for always guessing the centroid of the anchors, on one capture of ten orbs. Within
   arm's reach of an anchor the strongest anchor identifies the station.
@@ -225,7 +231,7 @@ consequences for firmware updates (see *Safety-critical invariants*).
 
 Access point: a Ruckus R500 on the 2.4 GHz band (802.11g/n, 20 MHz, automatic channel
 selection among channels 1 to 11, minimum rate 24 Mbit/s, beacon interval 100 ms, DTIM 1).
-The article's supplementary Section S6 gives the settings as read from the access point on
+The article's supplementary Section S5 gives the settings as read from the access point on
 11 November 2026. They have not been changed since the access point was set up. The channel was not reserved and the channel in use on each capture day
 was not logged. Start the server with `--unicast`: it then sends a copy of each frame to
 every orb's own address and sends to the multicast address only on every tenth frame, so
@@ -325,14 +331,15 @@ To repeat a measurement on your own fleet, the experiment drivers are
 
 ## Citation
 
-- Didiot-Cook, T., Jones, S. and Hauert, S. *nOdes, a human-hybrid swarm: characterising its
-  proximity clustering from Wi-Fi signal strength against measured positions.* Submitted to
-  Frontiers in Robotics and AI, Research Topic on human-swarm interaction.
+- Didiot-Cook, T., Jones, S. and Hauert, S. *nOdes: a human-hybrid swarm for building group
+  experiences with light, sound and Wi-Fi proximity clustering.* Frontiers in Robotics and
+  AI, Research Topic on human-swarm interaction (in review).
 - *nOdes*, NIME 2026 (the instrument).
 - This repository: see `CITATION.cff`. It is archived at Zenodo under the DOI
   [10.5281/zenodo.22795411](https://doi.org/10.5281/zenodo.22795411), which covers every
   release and resolves to the latest. Each release also has a DOI of its own, listed on
-  the Zenodo record. The article corresponds to release v1.1.0.
+  the Zenodo record. The revised article corresponds to release v1.2.0; the first
+  submission corresponds to release v1.0.0.
 - The Obstruction Manual (`docs/obstruction-manual/`) follows Merendino, Masu & Lepri,
   *The Obstruction Manual*, NIME 2026: it is deliberately incomplete.
 
