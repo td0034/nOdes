@@ -60,7 +60,7 @@ Architecture diagram: `docs/hardware/SystemDiagram_nOdes.drawio.pdf`.
 
 The article is *nOdes: a human-hybrid swarm for building group experiences with light,
 sound and Wi-Fi proximity clustering* (revised for Frontiers in Robotics and AI; release
-v1.2.0). The first submission, under the title *nOdes, a human-hybrid swarm: characterising
+v1.2.1). The first submission, under the title *nOdes, a human-hybrid swarm: characterising
 its proximity clustering from Wi-Fi signal strength against measured positions*, corresponds
 to release v1.0.0. Every computed figure, table and number of the revised article can be
 regenerated from the files in this repository.
@@ -170,9 +170,12 @@ The motion fast-path shortens the link hold and the debounce of an orb whose acc
 shows it moving. The code is in `decay_rssi_matrix` and `update_fleet_activity` in
 `server/src/multicast_sender.cpp`. It runs only when `fast_path_enable` is 1. The fast-path
 was added on 29 June 2026 and switched off 29 minutes later, because in testing an orb that
-was nudged left its own group. The line has been 0 in every version of the settings file
-since then, and every capture in the article was made after that date, so no result in the
-article uses it. The four values beside it are read by the code but have no effect while
+was nudged left its own group. By the authors' account, kept in the private development
+repository, this line has been 0 in every version of the settings file since 29 June 2026.
+That history is not public: the public repository starts on 10 September 2026. Two checks
+on the released recordings, described below, support the account independently. Every
+capture in the article was made after 29 June 2026, so on this account no result in the
+article uses the fast-path. The four values beside it are read by the code but have no effect while
 the switch is 0.
 
 The server did not log the settings it ran with, so `tools/fastpath_check.py` tests the
@@ -195,7 +198,11 @@ is under 0.02 g, against the 0.10 g that triggers the fast-path.
   fails where there is no clear jump: on the tight spiral, with groups about half a metre
   apart. A selector that reads the single-linkage tree, tested offline, did so in 7 of 8
   and failed on a different capture.
-- No other parameter improved the result. That includes a per-orb calibration of the radios.
+- A per-orb calibration of the radios changed individual captures by large amounts, in both
+  directions, but did not raise the number of captures served: with the offsets removed, the
+  gap rule served 4 of the 8, the server computed offline 5 and the tree selector 7. Clipped
+  reports were corrected as if they had not been clipped, so only the window widths of this
+  analysis are reliable (supplementary Section S4).
 - The deployed threshold corresponds to 0.16 m. The orbs of a group must touch or nearly touch.
   No capture with orbs held in hands has been made, so the results describe groups of orbs
   and do not establish that the system detects groups of people.
@@ -338,7 +345,8 @@ To repeat a measurement on your own fleet, the experiment drivers are
 - This repository: see `CITATION.cff`. It is archived at Zenodo under the DOI
   [10.5281/zenodo.22795411](https://doi.org/10.5281/zenodo.22795411), which covers every
   release and resolves to the latest. Each release also has a DOI of its own, listed on
-  the Zenodo record. The revised article corresponds to release v1.2.0; the first
+  the Zenodo record. The revised article corresponds to release v1.2.1 (v1.2.0 with corrected wording in this
+  README and a re-export of one truncated capture; no result changed); the first
   submission corresponds to release v1.0.0.
 - The Obstruction Manual (`docs/obstruction-manual/`) follows Merendino, Masu & Lepri,
   *The Obstruction Manual*, NIME 2026: it is deliberately incomplete.

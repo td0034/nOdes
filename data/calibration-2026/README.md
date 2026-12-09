@@ -12,7 +12,11 @@ The capture was interrupted on 8 September 2026, so the file has no gzip end mar
 `gzip -t` and `zcat` report an unexpected end of file after printing its contents. The
 original is the same. Every record before the end is complete (737,333 lines), and
 `tools/e6_handover.py`, `tools/make_paper_figs.py` and `tools/cluster_parity_host.py` read
-them all and print a note.
+them all and print a note. The file is kept as it was recorded, so that its checksum is that
+of the original. Beside it, `complete_e6_20260908-122436_e2_concurrent.jsonl.gz` holds the
+same 737,333 complete lines (2,393 s) as a properly closed gzip file, without the 272 bytes
+of the unfinished last line. No script reads this copy; reading it gives the same records
+and the same results.
 
 ## The captures of 25 September 2026 (arena, 6 m by 6 m)
 
