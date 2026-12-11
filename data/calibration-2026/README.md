@@ -75,6 +75,7 @@ are included because the analysis scripts read whole directories.
 | File | Written by | Holds |
 |---|---|---|
 | `METRIC_DATUM/datum.json` | `tools/metric_datum.py` | every score against the reference clustering: Section 6 and Figure 7 |
+| `METRIC_DATUM/fit_ci.json` | `tools/metric_datum_fit_ci.py` | 95 % intervals for the break distance and the two slopes of the fit of strength against distance: Section 6.1 and the table in S3 |
 | `METRIC_DATUM/compare.json` | `tools/metric_datum_compare.py` | the ten standard methods on the eight group captures |
 | `METRIC_DATUM/method_table.json` | `tools/method_table.py` | every fixed threshold, and k-means |
 | `METRIC_DATUM/t0_offsets.json` | `tools/t0_orb_offsets.py` | the per-orb calibration |

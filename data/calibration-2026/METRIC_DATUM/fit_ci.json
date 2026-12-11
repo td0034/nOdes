@@ -1,0 +1,66 @@
+{
+ "captures": {
+  "line_full": {
+   "orbs": 21,
+   "pairs": 141
+  },
+  "line_contact": {
+   "orbs": 21,
+   "pairs": 140
+  },
+  "e7": {
+   "orbs": 13,
+   "pairs": 74
+  }
+ },
+ "n_pairs": 355,
+ "resamples": 2000,
+ "seed": 0,
+ "interval": "2.5th to 97.5th percentile",
+ "fit": {
+  "article_range_0.20_1.20_m": {
+   "break_m": 0.56,
+   "slope_below_db_per_decade": 33.62,
+   "slope_beyond_db_per_decade": 4.31,
+   "scatter_db": 3.67,
+   "pairs_below_break": 65
+  },
+  "wide_range_0.10_3.00_m": {
+   "break_m": 0.56,
+   "slope_below_db_per_decade": 33.62,
+   "slope_beyond_db_per_decade": 4.31,
+   "scatter_db": 3.67,
+   "pairs_below_break": 65
+  }
+ },
+ "intervals": {
+  "pairs": {
+   "break_m": [
+    0.38,
+    0.7
+   ],
+   "slope_below_db_per_decade": [
+    28.41,
+    50.08
+   ],
+   "slope_beyond_db_per_decade": [
+    2.44,
+    6.63
+   ]
+  },
+  "orbs": {
+   "break_m": [
+    0.26,
+    1.28
+   ],
+   "slope_below_db_per_decade": [
+    18.81,
+    87.72
+   ],
+   "slope_beyond_db_per_decade": [
+    -2.75,
+    7.94
+   ]
+  }
+ }
+}

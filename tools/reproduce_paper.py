@@ -47,6 +47,8 @@ STEPS = [
     ("scores", "Section 6: every number on the rigs (windows, thresholds, frames correct); built groups for Fig. 3B",
      [f"{T}/metric_datum.py"], RIGS + ["E1_runs/raw/E3_20260908-124617.jsonl.gz", "E1_runs/E2_ground_truth.json"],
      ["METRIC_DATUM/datum.json"], False),
+    ("fit-intervals", "Section 6.1 and supplementary S3: intervals for the two-slope fit of strength against distance",
+     [f"{T}/metric_datum_fit_ci.py"], RIGS[8:], ["METRIC_DATUM/fit_ci.json"], False),
     ("methods", "Supplementary S2: ten standard methods",
      [f"{T}/metric_datum_compare.py"], RIGS[:8], ["METRIC_DATUM/compare.json"], False),
     ("fixed-cuts", "Supplementary S2 and Section 6.2: every fixed threshold, and k-means",

@@ -60,7 +60,7 @@ Architecture diagram: `docs/hardware/SystemDiagram_nOdes.drawio.pdf`.
 
 The article is *nOdes: a human-hybrid swarm for building group experiences with light,
 sound and Wi-Fi proximity clustering* (revised for Frontiers in Robotics and AI; release
-v1.2.1). The first submission, under the title *nOdes, a human-hybrid swarm: characterising
+v1.2.2). The first submission, under the title *nOdes, a human-hybrid swarm: characterising
 its proximity clustering from Wi-Fi signal strength against measured positions*, corresponds
 to release v1.0.0. Every computed figure, table and number of the revised article can be
 regenerated from the files in this repository.
@@ -97,6 +97,7 @@ Paths in the input column are under `data/calibration-2026/` unless a longer pat
 | Article item | Step | Script | Input | Output |
 |---|---|---|---|---|
 | Section 6 (every number on the rigs); built groups of the arena spirals used for Fig. 3B | `scores` | `tools/metric_datum.py` | the eight group captures (`E1_runs/raw/topk_17903*.jsonl.gz`, `E1_runs/raw/E2A_20260925-14*.jsonl.gz`); the graduated line (`LINE_runs/raw/*.jsonl.gz`); the anchor rig (`E7_runs/raw/e7_20260925-121453_n10_arena_all13.jsonl.gz`); measured positions (`LINE_runs/placements_*.json`, `E7_runs/placements_arena_20260925-1158.json`, `E7_room_arena.json`); for the link hold varied live on the office spiral, `E1_runs/raw/E3_20260908-124617.jsonl.gz` and `E1_runs/E2_ground_truth.json` | `METRIC_DATUM/datum.json` |
+| Intervals for the fit of strength against distance, Section 6.1; table in S3 | `fit-intervals` | `tools/metric_datum_fit_ci.py` | the graduated line and the anchor rig captures and their measured positions, as for `scores` | `METRIC_DATUM/fit_ci.json` |
 | Section 6.2 (fixed thresholds); table in S2 | `methods`, `fixed-cuts`, `tables`, `table-s2` | `tools/metric_datum_compare.py`, `tools/method_table.py`, `tools/paper_tables.py`, `tools/s2_table.py` | the eight group captures | `METRIC_DATUM/compare.json`, `METRIC_DATUM/method_table.json`; tables printed |
 | Figures 4, 6 and 7; figure in S3 | `rig-figures` | `tools/metric_datum_figs.py` | the captures and positions of `scores`; rig photographs in `photos/` | `METRIC_DATUM/figs/fig_gap_rule.png` (Fig. 4), `fig3_proxy.png` (Fig. 6), `fig4b_window_rigs.png` (Fig. 7), `fig6_continuum.png` (S3) |
 | Per-orb calibration, S4 | `per-orb-offsets` | `tools/t0_orb_offsets.py` | the graduated line and anchor rig captures | `METRIC_DATUM/t0_offsets.json` |
@@ -182,9 +183,11 @@ The server did not log the settings it ran with, so `tools/fastpath_check.py` te
 recordings instead. With the fast-path off an orb's label can change at most once in
 400 ms; with it on, a moving orb's label can change again after 150 ms. In the server's
 per-orb log of 22 July 2026 no orb changed its label twice within less than 400 ms
-(`data/deployment-20260722/label_change_intervals.csv`, 2,817 intervals). In the captures
-of orbs at rest that recorded the accelerometers, the largest deviation from the baseline
-is under 0.02 g, against the 0.10 g that triggers the fast-path.
+(`data/deployment-20260722/label_change_intervals.csv`, 2,817 intervals). In seven of the eight
+captures of orbs at rest that recorded the accelerometers, the largest deviation from the
+baseline is under 0.02 g, against the 0.10 g that triggers the fast-path. The eighth
+(`e7_20260925-120841`) has 10 samples over 0.10 g; it was repeated after the anchor mounts
+were adjusted and is not used in the article.
 
 ### What the article found
 
@@ -345,8 +348,8 @@ To repeat a measurement on your own fleet, the experiment drivers are
 - This repository: see `CITATION.cff`. It is archived at Zenodo under the DOI
   [10.5281/zenodo.22795411](https://doi.org/10.5281/zenodo.22795411), which covers every
   release and resolves to the latest. Each release also has a DOI of its own, listed on
-  the Zenodo record. The revised article corresponds to release v1.2.1 (v1.2.0 with corrected wording in this
-  README and a re-export of one truncated capture; no result changed); the first
+  the Zenodo record. The revised article corresponds to release v1.2.2 (v1.2.1 with a script that gives
+  intervals for the fit of strength against distance in Section 6.1; no earlier result changed); the first
   submission corresponds to release v1.0.0.
 - The Obstruction Manual (`docs/obstruction-manual/`) follows Merendino, Masu & Lepri,
   *The Obstruction Manual*, NIME 2026: it is deliberately incomplete.

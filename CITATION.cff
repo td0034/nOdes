@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or the captures, please cite the article and this release."
 title: "nOdes, a human-hybrid swarm: platform, captures and scoring code"
-version: 1.2.1
-date-released: 2026-12-09
+version: 1.2.2
+date-released: 2026-12-11
 doi: 10.5281/zenodo.22795411
 identifiers:
   - type: doi
